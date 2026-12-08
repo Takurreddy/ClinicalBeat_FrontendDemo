@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/chat", "destination": "/index.html" },
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/landing", "destination": "/index.html" },
+    { "source": "/signin", "destination": "/index.html?auth=signin" },
+    { "source": "/signup", "destination": "/index.html?auth=signup" }
+  ]
+}

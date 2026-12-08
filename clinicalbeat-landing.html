@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClinicalBeat — Clinical intelligence for learning, reasoning and practice</title>
+<meta name="description" content="Evidence-cited AI tutoring, virtual patients and clinical decision support for students, clinicians and universities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   COLOUR GRADING — three families only: WHITE · BLUE · GREEN
+   Blue  = action, navigation, data     Green = verified, confidence, success
+   White = glass surfaces               Navy ink = text (deepest blue)
+   Gradient (blue→green) is reserved for the primary CTA, the headline
+   accent and key data, so it always signals "the thing that matters".
+   ===================================================================== */
+:root{
+  --blue-50:#EEF5FF; --blue-100:#DCE9FF; --blue-200:#B6D2FF; --blue-400:#4F95F6; --blue-500:#1F6FEB; --blue-600:#1559C9; --blue-700:#0F44A1;
+  --green-50:#E7F8F0; --green-100:#CBF0E0; --green-300:#6ED7A9; --green-500:#17A673; --green-600:#0E8A5E; --green-700:#0A6E4B;
+  --bg:#F5F9FE; --bg2:#EAF3FB; --ink:#0A2140; --mute:#52667F;
+  --primary:var(--blue-500); --ok:var(--green-600);
+  --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.34); --edge:rgba(255,255,255,.95); --line:rgba(21,89,201,.13);
+  --shadow:0 20px 50px rgba(15,68,161,.12); --shadow-h:0 28px 64px rgba(15,68,161,.2);
+  --o1:rgba(31,111,235,.4); --o2:rgba(23,166,115,.34); --o3:rgba(79,149,246,.3);
+  --grad:linear-gradient(115deg,#1F6FEB 0%,#17A673 100%);
+  --tint-b:rgba(31,111,235,.1); --tint-g:rgba(23,166,115,.13);
+  color-scheme:light;
+}
+:root:has(#theme:checked){
+  --bg:#040D1C; --bg2:#071A33; --ink:#EAF2FF; --mute:#9DB2CE;
+  --primary:var(--blue-400); --ok:var(--green-300);
+  --glass:rgba(14,36,66,.58); --glass2:rgba(14,36,66,.26); --edge:rgba(130,185,255,.2); --line:rgba(130,185,255,.16);
+  --shadow:0 22px 56px rgba(0,0,0,.5); --shadow-h:0 30px 70px rgba(0,0,0,.65);
+  --o1:rgba(31,111,235,.5); --o2:rgba(23,166,115,.38); --o3:rgba(79,149,246,.3);
+  --grad:linear-gradient(115deg,#4F95F6 0%,#6ED7A9 100%);
+  --tint-b:rgba(79,149,246,.15); --tint-g:rgba(110,215,169,.14);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transition:background .5s,color .5s}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+#theme,.tab-r{position:absolute;opacity:0;pointer-events:none}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* ---------- Live background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--bg),var(--bg2));transition:background .5s}
+.bg i{position:absolute;border-radius:50%;filter:blur(100px);animation:drift 26s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:560px;height:560px;background:var(--o1);left:-160px;top:-120px}
+.bg i:nth-child(2){width:500px;height:500px;background:var(--o2);right:-140px;top:34%;animation-delay:-9s}
+.bg i:nth-child(3){width:420px;height:420px;background:var(--o3);left:36%;bottom:-160px;animation-delay:-16s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.14)}}
+.bg .ln{position:absolute;inset:auto 0 0 0;height:130px;opacity:.5;border-radius:0;filter:none;animation:run 28s linear infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='130'%3E%3Cpath d='M0 85h240l10-6 12 6h50l10 8 14-56 16 94 14-60 8 8h70l14-8 12 8h340' fill='none' stroke='%231F6FEB' stroke-opacity='.3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100%/800px 130px}
+@keyframes run{to{background-position-x:-800px}}
+
+/* ---------- Glass ---------- */
+.g{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--glass),var(--glass2));
+  -webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+  border:1px solid var(--edge);border-radius:24px;box-shadow:var(--shadow),inset 0 1px 0 var(--edge);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 36%);opacity:.7}
+:root:has(#theme:checked) .g::before{opacity:.12}
+.g>*{position:relative}
+.lift:hover{transform:translateY(-8px);box-shadow:var(--shadow-h),inset 0 1px 0 var(--edge);border-color:var(--blue-200)}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border-bottom:1px solid var(--edge);transition:background .5s}
+nav .in{display:flex;align-items:center;gap:4px;height:68px;max-width:1180px;margin:0 auto;padding:0 24px}
+.br{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-right:auto;letter-spacing:-.02em}
+.lk{display:flex;gap:2px;margin-right:12px}
+.lk a{position:relative;padding:8px 13px;color:var(--mute);font-size:14.5px;font-weight:500;transition:color .25s}
+.lk a::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .35s}
+.lk a:hover{color:var(--ink)}.lk a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:14px;border:0;cursor:pointer;
+  font:600 15px Inter,sans-serif;white-space:nowrap;background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(21,89,201,.3);transition:transform .3s,box-shadow .3s,filter .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(21,89,201,.4);filter:saturate(1.15)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--edge);box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.ghost:hover{border-color:var(--blue-200);box-shadow:var(--shadow)}
+.btn.sm{min-height:42px;padding:0 20px;font-size:14px}
+:root:has(#theme:checked) .btn:not(.ghost){color:#04132B}
+.login{padding:0 14px;color:var(--mute);font-weight:500;font-size:14.5px}
+.tgl{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;cursor:pointer;background:var(--glass);border:1px solid var(--edge);margin-right:10px;transition:transform .3s}
+.tgl:hover{transform:rotate(18deg)}
+.tgl svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tgl .moon{display:none}
+:root:has(#theme:checked) .tgl .sun{display:none}:root:has(#theme:checked) .tgl .moon{display:block}
+#theme:focus-visible~nav .tgl{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---------- Hero ---------- */
+.hero{padding:132px 0 70px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:40px;background:var(--glass);border:1px solid var(--edge);font-size:13.5px;font-weight:500;color:var(--mute);transition:border-color .3s}
+.pill:hover{border-color:var(--blue-200)}
+.pill b{color:var(--ok);font-weight:700}.pill em{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint-b);color:var(--primary)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--green-500);animation:ping 2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(23,166,115,.6)}100%{box-shadow:0 0 0 11px rgba(23,166,115,0)}}
+h1{font-size:clamp(36px,4.6vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:800;margin:22px 0 20px}
+.gt{background:var(--grad) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.lead{font-size:19px;color:var(--mute);max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 28px}
+.trust{display:flex;gap:10px;flex-wrap:wrap}
+.trust span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;font-size:13.5px;font-weight:600;color:var(--mute);background:var(--glass);border:1px solid var(--edge)}
+.trust span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--tint-g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='%2317A673' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+
+.vis{position:relative;min-height:540px}
+.case{padding:26px;max-width:430px;margin-left:auto;animation:bob 8s ease-in-out infinite alternate}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.k{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:3px 12px;border-radius:20px;background:var(--tint-g);color:var(--ok);font-size:12.5px;font-weight:700}
+.case h3{font-size:18px;margin:14px 0 4px;letter-spacing:-.01em}
+.case p{font-size:14.5px;color:var(--mute)}
+.vit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
+.vit div{padding:10px 8px;border-radius:14px;background:var(--tint-b);text-align:center;border:1px solid var(--line)}
+.vit small{display:block;font-size:11px;font-weight:700;color:var(--mute)}.vit b{font-size:19px;font-weight:800}
+.ecg{display:block;width:100%;height:58px}
+.ecg path{fill:none;stroke:url(#eg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 3.4s ease-in-out infinite}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+.evi{position:absolute;left:-10px;bottom:-14px;width:320px;padding:20px 22px;animation:bob 9s ease-in-out infinite alternate-reverse}
+.evi p{font-size:14px;margin-top:8px;color:var(--ink)}
+.evi sup{color:var(--primary);font-weight:700}
+@keyframes bob{to{transform:translateY(-12px)}}
+
+/* ---------- Sections ---------- */
+section{padding:92px 0}
+.hd{text-align:center;max-width:720px;margin:0 auto 52px}
+.ey{color:var(--primary);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hd h2,.h2{font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-.03em;margin:12px 0;font-weight:800}
+.hd p{color:var(--mute);font-size:18px}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,var(--tint-b),var(--tint-g));border:1px solid var(--edge);transition:transform .4s}
+.lift:hover .ic{transform:scale(1.1) rotate(-4deg)}
+.ic svg{width:26px;height:26px;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.g p{color:var(--mute);font-size:15px}
+
+.band{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.band span{padding:9px 18px;border-radius:30px;background:var(--glass);border:1px solid var(--edge);font-size:14px;font-weight:600;color:var(--mute);transition:all .3s}
+.band span:hover{color:var(--primary);border-color:var(--blue-200);transform:translateY(-3px)}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.three .g{padding:32px}
+.three ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:14.5px;font-weight:500}
+.three li{display:flex;gap:10px;align-items:center}
+.three li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green-500);flex:none}
+.more{font-weight:700;font-size:14.5px;color:var(--primary);display:inline-flex;gap:6px;transition:gap .3s}
+.lift:hover .more{gap:12px}
+.mini{margin-top:6px;padding:16px;border-radius:18px;background:var(--tint-b);border:1px solid var(--line);display:grid;gap:9px;font-size:13px;font-weight:600}
+.bar{display:grid;grid-template-columns:90px 1fr 38px;gap:10px;align-items:center;color:var(--mute)}
+.bar i{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar u{display:block;height:100%;width:var(--v);border-radius:8px;background:var(--grad);transform-origin:left;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.chip{display:inline-block;padding:3px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.c-g{background:var(--tint-g);color:var(--ok)}.c-b{background:var(--tint-b);color:var(--primary)}.c-n{background:var(--line);color:var(--mute)}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+
+/* tabs (CSS only) */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tabs label{padding:11px 22px;border-radius:30px;font-size:14.5px;font-weight:600;color:var(--mute);cursor:pointer;background:var(--glass);border:1px solid var(--edge);transition:all .3s}
+.tabs label:hover{color:var(--ink);transform:translateY(-2px)}
+.pn{display:none;padding:34px;animation:fadein .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadein{from{opacity:0;transform:translateY(16px) scale(.99)}}
+#t1:checked~.tabs [for=t1],#t2:checked~.tabs [for=t2],#t3:checked~.tabs [for=t3],#t4:checked~.tabs [for=t4]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(21,89,201,.3)}
+:root:has(#theme:checked) #t1:checked~.tabs [for=t1],:root:has(#theme:checked) #t2:checked~.tabs [for=t2],:root:has(#theme:checked) #t3:checked~.tabs [for=t3],:root:has(#theme:checked) #t4:checked~.tabs [for=t4]{color:#04132B}
+#t1:checked~.box .p1,#t2:checked~.box .p2,#t3:checked~.box .p3,#t4:checked~.box .p4{display:grid}
+#t1:focus-visible~.tabs [for=t1],#t2:focus-visible~.tabs [for=t2],#t3:focus-visible~.tabs [for=t3],#t4:focus-visible~.tabs [for=t4]{outline:2px solid var(--primary);outline-offset:3px}
+.split{grid-template-columns:1.3fr 1fr;gap:34px}
+.q{padding:14px 18px;border-radius:16px;background:var(--grad);color:#fff;font-weight:600;font-size:15px;max-width:85%;margin-left:auto;border-bottom-right-radius:4px}
+:root:has(#theme:checked) .q{color:#04132B}
+.ans{margin-top:14px;padding:18px 20px;border-radius:18px;background:var(--tint-b);border:1px solid var(--line);font-size:15px;border-bottom-left-radius:4px}
+.ans sup{color:var(--primary);font-weight:700}
+.src{display:grid;gap:10px;align-content:start}
+.src div{padding:12px 14px;border-radius:14px;background:var(--tint-b);border:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.src b{display:block;color:var(--ink);font-size:14px}
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stats4 div{padding:16px;border-radius:16px;background:var(--tint-b);border:1px solid var(--line)}
+.stats4 small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+.ord{display:grid;gap:9px;list-style:none;padding:0;font-size:14.5px;font-weight:500}
+.ord li{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;background:var(--tint-b);border:1px solid var(--line)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.steps .g{padding:28px}
+.n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--grad);margin-bottom:16px;box-shadow:0 10px 22px rgba(21,89,201,.28)}
+:root:has(#theme:checked) .n{color:#04132B}
+.note{text-align:center;color:var(--mute);margin-top:30px;font-size:15px}
+
+/* evidence */
+.evidence{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.fl{display:grid;gap:10px;list-style:none;padding:0;margin-top:26px}
+.fl li{display:flex;gap:14px;padding:14px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);transition:transform .35s,border-color .35s}
+.fl li:hover{transform:translateX(8px);border-color:var(--green-300)}
+.fl b{width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:13px;color:var(--ok);background:var(--tint-g)}
+.fl span{font-size:14.5px;color:var(--mute)}.fl strong{display:block;color:var(--ink);font-size:15px}
+.ev{padding:30px}
+.lim{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--tint-g);border:1px solid var(--green-100);font-size:14px;color:var(--ink)}
+:root:has(#theme:checked) .lim{border-color:var(--line)}
+
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.four .g,.plans .g{padding:28px}
+.four ul,.plans ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.four li::before,.plans li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:9px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plans .g{display:flex;flex-direction:column}.plans ul{margin:18px 0 24px;flex:1}
+.plans .big{margin:6px 0}
+.plans .hot{border-color:var(--blue-400);box-shadow:var(--shadow-h),0 0 0 1px var(--blue-400)}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;padding:44px}
+.demo ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;font-size:15px;color:var(--mute)}
+.demo li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}.f.full{grid-column:1/-1}
+.f span{padding:13px 16px;min-height:46px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);font-weight:400;font-size:14.5px;color:var(--mute);transition:border-color .3s,box-shadow .3s}
+.f:hover span{border-color:var(--blue-400);box-shadow:0 0 0 4px var(--tint-b)}
+.f.full span{min-height:84px}
+.f input,.f select,.f textarea{width:100%;box-sizing:border-box;padding:13px 16px;min-height:46px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);font:400 14.5px Inter,system-ui,sans-serif;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue-400);box-shadow:0 0 0 4px var(--tint-b)}
+.f textarea{min-height:84px;resize:vertical}
+footer{padding:50px 0 54px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.disc{max-width:620px}
+
+/* ---------- Motion ---------- */
+@supports (animation-timeline:view()){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+  @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.985)}to{opacity:1;transform:none}}
+}
+.hero .w>div:first-child>*{animation:in .95s cubic-bezier(.2,.8,.2,1) both}
+.hero .w>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .w>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero .w>div:first-child>*:nth-child(4){animation-delay:.24s}.hero .w>div:first-child>*:nth-child(5){animation-delay:.32s}
+.vis .case{animation:in 1s .2s cubic-bezier(.2,.8,.2,1) both,bob 8s 1.2s ease-in-out infinite alternate}
+.vis .evi{animation:in 1s .45s cubic-bezier(.2,.8,.2,1) both,bob 9s 1.5s ease-in-out infinite alternate-reverse}
+@keyframes in{from{opacity:0;transform:translateY(28px)}}
+
+@media(max-width:1000px){
+  .hero .w,.evidence,.demo,.split{grid-template-columns:1fr}
+  .three,.steps,.plans{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}
+  nav .in{height:auto;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .lk{display:flex;order:4;width:100%;flex-wrap:wrap;justify-content:center;margin:0}
+  .login{display:block}.vis{min-height:0}.case{max-width:none}.evi{position:relative;width:auto;margin-top:18px}
+}
+@media(max-width:560px){.four,.form{grid-template-columns:1fr}.vit{grid-template-columns:1fr 1fr}.pn{padding:22px}.demo{padding:26px}nav .in{gap:6px;padding-inline:12px}.br{font-size:17px}.tgl{width:38px;height:38px;margin-right:0}.login{padding:0 8px;font-size:13px}nav .btn.sm{min-height:38px;padding:0 10px;font-size:12px}.lk{gap:0}.lk a{padding:8px 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<input type="checkbox" id="theme" aria-label="Dark mode">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i class="ln"></i></div>
+
+<nav><div class="in">
+  <a class="br" href="#top" aria-label="ClinicalBeat home">
+    <svg viewBox="0 0 160 90" width="44" height="25" aria-hidden="true">
+      <defs><linearGradient id="l1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1559C9"/><stop offset="1" stop-color="#4F95F6"/></linearGradient>
+      <linearGradient id="l2" x1="0" x2="1"><stop offset="0" stop-color="#0E8A5E"/><stop offset="1" stop-color="#6ED7A9"/></linearGradient></defs>
+      <path d="M30 2H62Q76 2 78 22Q80 45 78 62Q76 88 58 88H28Q4 88 2 62Q0 40 2 28Q6 2 30 2Z" fill="url(#l1)"/>
+      <path d="M84 2H128Q158 4 158 30Q158 44 142 46Q158 50 158 64Q156 86 128 88H84Z" fill="url(#l2)"/>
+      <path d="M26 46H62L68 38L74 50L80 28L90 76L94 40L100 52L106 44H140" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>ClinicalBeat</a>
+  <div class="lk"><a href="#platform">Platform</a><a href="#showcase">Product tour</a><a href="#evidence">Evidence</a><a href="#safety">Safety</a><a href="#pricing">Plans</a></div>
+  <label class="tgl" for="theme" title="Light / dark mode">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+  </label>
+  <a class="login" href="/index.html?auth=signin" target="_top">Log in</a>
+  <a class="btn sm" href="#demo">Request a demo</a>
+</div></nav>
+
+<main id="top">
+<header class="hero"><div class="w">
+  <div>
+    <a class="pill" href="#demo"><span class="live"></span><b>Update</b> Pilot programme open for medical colleges, 2026–27<em>→</em></a>
+    <h1>Clinical intelligence for <span class="gt">learning, reasoning</span> and practice.</h1>
+    <p class="lead">ClinicalBeat brings evidence-cited AI tutoring, virtual patients and clinical decision support into one governed platform for medical students, clinicians and universities.</p>
+    <div class="cta"><a class="btn" href="#demo">Request a demo →</a><a class="btn ghost" href="#platform">Explore the platform</a></div>
+    <div class="trust"><span>Evidence-cited answers</span><span>Human clinical oversight</span><span>Institution-ready</span></div>
+  </div>
+  <div class="vis">
+    <div class="g case">
+      <div class="row"><span class="k">Virtual patient · Bay 4</span><span class="badge"><i class="live"></i>Live case</span></div>
+      <h3>Presenting complaint</h3>
+      <p>Mr R. Das, 58. Central chest pain at rest for 40 minutes, sweating.</p>
+      <div class="vit"><div><small>HR</small><b>104</b></div><div><small>BP</small><b>150/92</b></div><div><small>SpO₂</small><b>96%</b></div><div><small>ECG</small><b>ST↓</b></div></div>
+      <svg class="ecg" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="eg"><stop stop-color="#1F6FEB"/><stop offset="1" stop-color="#17A673"/></linearGradient></defs><path d="M0 34h90l10-24 16 44 12-32 8 12h164"/></svg>
+      <p class="k" style="margin-top:6px">Step 3 of 6 · investigations</p>
+    </div>
+    <div class="g evi">
+      <div class="row"><span class="k">Evidence engine</span><span class="badge">High confidence</span></div>
+      <p>Repeat high-sensitivity troponin at 1–2 h to detect a rise or fall consistent with acute myocardial injury<sup>1,2</sup>.</p>
+    </div>
+  </div>
+</div></header>
+
+<section style="padding-top:20px"><div class="w">
+  <div class="band"><span>Evidence-cited responses</span><span>Clinical content governance</span><span>SSO and LMS integration</span><span>Role-based access</span><span>Multilingual support</span><span>Audit-ready administration</span></div>
+</div></section>
+
+<section id="platform"><div class="w">
+  <div class="hd rv"><span class="ey">Platform</span><h2>One governed platform. <span class="gt">Three purpose-built experiences.</span></h2><p>Students, clinicians and universities work from the same evidence engine, with different tools for different responsibilities.</p></div>
+  <div class="three">
+    <div class="g lift rv" id="students"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></div>
+      <span class="k">For Students</span><h3>Learn medicine through active clinical reasoning.</h3>
+      <p>Ask, practise and get feedback on real clinical decisions, with every explanation linked to its source.</p>
+      <ul><li>Evidence-cited AI tutor</li><li>Virtual patients &amp; OSCE studio</li><li>Question bank &amp; spaced repetition</li></ul>
+      <div class="mini"><div class="row"><span>Readiness · Finals in 84 days</span><span class="chip c-g">On track</span></div><div class="big">74 <small style="font-size:14px;color:var(--mute)">/ 100 · +6 this week</small></div>
+        <div class="bar"><span>Cardiology</span><i><u style="--v:82%"></u></i><span>82%</span></div><div class="bar"><span>Pharmacology</span><i><u style="--v:61%"></u></i><span>61%</span></div></div>
+      <p style="margin-top:20px"><a class="more" href="/index.html?demo=student" target="_top">Open the student workspace <span>→</span></a></p></div>
+    <div class="g lift rv" id="clinicians"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3M12 16v5M9 21h6"/></svg></div>
+      <span class="k">For Clinicians</span><h3>Clinical support you can inspect and verify.</h3>
+      <p>Bedside answers arrive with their sources, a confidence level and the context they don’t account for.</p>
+      <ul><li>Case-based workspaces</li><li>Differential support</li><li>CME and professional logbook</li></ul>
+      <div class="mini"><div class="row"><span>Bed 12 · Breathlessness</span><span class="chip c-b">3 sources</span></div>
+        <div class="row"><span>Pneumonia</span><span class="chip c-g">Likely</span></div><div class="row"><span>Pulmonary embolism</span><span class="chip c-b">Consider</span></div><div class="row"><span>Heart failure</span><span class="chip c-n">Less</span></div></div>
+      <p style="margin-top:20px"><a class="more" href="/index.html?demo=doctor" target="_top">Open the clinician workspace <span>→</span></a></p></div>
+    <div class="g lift rv" id="universities"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+      <span class="k">For Universities</span><h3>See how the whole cohort is progressing.</h3>
+      <p>Faculty see readiness by batch, module and competency, and step in early when a student starts to fall behind.</p>
+      <ul><li>Cohort analytics</li><li>Curriculum mapping</li><li>SSO and LTI integration</li></ul>
+      <div class="mini"><div class="row"><span>Faculty of Medicine · Year 4</span><span class="chip c-b">Term 2</span></div>
+        <div class="row"><span>Avg readiness</span><span class="big" style="font-size:22px">71%</span></div><div class="row"><span>Need support</span><span class="big" style="font-size:22px">38</span></div></div>
+      <p style="margin-top:20px"><a class="more" href="#demo">Open the institution workspace <span>→</span></a></p></div>
+  </div>
+</div></section>
+
+<section id="showcase"><div class="w">
+  <div class="hd rv"><span class="ey">Product tour</span><h2>Inside ClinicalBeat.</h2><p>Four views from the product, shown with illustrative data.</p></div>
+  <div class="rv">
+    <input class="tab-r" type="radio" name="tab" id="t1" checked><input class="tab-r" type="radio" name="tab" id="t2"><input class="tab-r" type="radio" name="tab" id="t3"><input class="tab-r" type="radio" name="tab" id="t4">
+    <div class="tabs"><label for="t1">Evidence engine</label><label for="t2">Virtual patient</label><label for="t3">Student dashboard</label><label for="t4">Cohort analytics</label></div>
+    <div class="box g">
+      <div class="pn p1 split"><div><div class="q">What is the recommended initial management for uncomplicated hypertension in an adult under 55?</div>
+        <div class="ans">Confirm the diagnosis with ambulatory or home monitoring and offer lifestyle advice<sup>1</sup>. For adults under 55, NICE recommends an ACE inhibitor or ARB as step 1<sup>1</sup>. ESH 2023 favours a two-drug single-pill combination<sup>2</sup>.</div>
+        <div class="lim"><b>Limits and missing context.</b> Pregnancy status, renal function and diabetes are not recorded.</div></div>
+        <div class="src"><span class="k">SOURCES · RANKED BY QUALITY AND RECENCY</span><div><b>1 · NICE NG136</b>Guideline · updated 2023</div><div><b>2 · ESH 2023</b>Guideline · J Hypertens</div><div><b>3 · ACC/AHA 2017</b>Guideline · Hypertension</div><span class="badge" style="width:fit-content">Confidence · High, guidelines agree</span></div></div>
+      <div class="pn p2 split"><div><span class="k">INVESTIGATIONS · SELECT WHAT YOU WOULD ORDER</span><ul class="ord" style="margin-top:12px"><li>12-lead ECG <span class="chip c-g">Ordered · done</span></li><li>High-sensitivity troponin, 0 h and 1–2 h <span class="chip c-g">Ordered</span></li><li>Full blood count, U&amp;E, glucose, lipids <span class="chip c-g">Ordered</span></li><li>Chest X-ray <span class="chip c-b">Optional</span></li><li>D-dimer <span class="chip c-n">Not indicated</span></li></ul></div>
+        <div class="mini" style="align-content:start"><span class="k">REASONING FEEDBACK</span><div class="big">72 <small style="font-size:14px;color:var(--mute)">/ 100</small></div><div class="bar"><span>History</span><i><u style="--v:85%"></u></i><span>85</span></div><div class="bar"><span>Investigation</span><i><u style="--v:78%"></u></i><span>78</span></div><div class="bar"><span>Management</span><i><u style="--v:52%"></u></i><span>52</span></div></div></div>
+      <div class="pn p3 split"><div class="stats4"><div><small>Readiness score</small><span class="big">74</span></div><div><small>Study streak</small><span class="big">12 days</span></div><div><small>Questions this week</small><span class="big">312</span></div><div><small>Cases completed</small><span class="big">18</span></div></div>
+        <div class="mini" style="align-content:start"><span class="k">TODAY’S PLAN · FROM YOUR WEAKEST TOPICS</span><div class="row"><span>14:00 Renal · 40 questions</span><span class="chip c-b">35 min</span></div><div class="row"><span>15:00 Virtual patient · DKA</span><span class="chip c-b">25 min</span></div><div class="row"><span>17:30 OSCE mock · Station 4</span><span class="chip c-g">Booked</span></div></div></div>
+      <div class="pn p4 split"><div class="stats4"><div><small>Cohort readiness</small><span class="big">71%</span></div><div><small>At-risk learners</small><span class="big">38</span></div><div><small>Module completion</small><span class="big">78%</span></div><div><small>Assessment mean</small><span class="big">68%</span></div></div>
+        <div class="mini" style="align-content:start"><span class="k">MODULE COMPLETION</span><div class="bar"><span>Cardiology</span><i><u style="--v:91%"></u></i><span>91%</span></div><div class="bar"><span>Respiratory</span><i><u style="--v:84%"></u></i><span>84%</span></div><div class="bar"><span>Renal</span><i><u style="--v:72%"></u></i><span>72%</span></div><div class="bar"><span>Neurology</span><i><u style="--v:63%"></u></i><span>63%</span></div></div></div>
+    </div>
+  </div>
+  <p class="note">Illustrative data shown. Interface details may change before release.</p>
+</div></section>
+
+<section id="how"><div class="w">
+  <div class="hd rv"><span class="ey">How it works</span><h2>From question to <span class="gt">verifiable answer.</span></h2></div>
+  <div class="steps">
+    <div class="g lift rv"><div class="n">1</div><h3>Understand</h3><p>Interpret the question or case, including any patient context provided.</p></div>
+    <div class="g lift rv"><div class="n">2</div><h3>Retrieve</h3><p>Find relevant guidelines, research and approved learning resources.</p></div>
+    <div class="g lift rv"><div class="n">3</div><h3>Compose</h3><p>Generate a structured response with a citation for each claim.</p></div>
+    <div class="g lift rv"><div class="n">4</div><h3>Qualify</h3><p>Show confidence, limitations and the information that is missing.</p></div>
+    <div class="g lift rv"><div class="n">5</div><h3>Support</h3><p>Help the user learn, verify or decide on a next step.</p></div>
+    <div class="g lift rv"><div class="n">6</div><h3>Review</h3><p>Let users report errors for clinical review and correction.</p></div>
+  </div>
+  <p class="note">ClinicalBeat does not diagnose patients or act on its own. Every output is designed to be read, checked and acted on by a qualified person.</p>
+</div></section>
+
+<section id="evidence"><div class="w evidence">
+  <div class="rv"><span class="ey">Evidence</span><h2 class="h2">Clinical intelligence that <span class="gt">shows its working.</span></h2>
+    <ul class="fl"><li><b>A</b><div><strong>Sources beside claims</strong><span>Each statement carries a numbered citation you can open.</span></div></li><li><b>B</b><div><strong>Guideline dates and versions</strong><span>See which edition an answer relies on.</span></div></li><li><b>C</b><div><strong>Confidence indicators</strong><span>Shown as a level and a reason, not colour alone.</span></div></li><li><b>D</b><div><strong>Explicit limitations &amp; error reporting</strong><span>What the answer does not account for, and a flag on every answer.</span></div></li></ul></div>
+  <div class="g ev rv"><span class="k">QUESTION</span><h3 style="margin-top:6px">When should high-sensitivity troponin be repeated in suspected NSTEMI?</h3>
+    <div class="ans">Use a validated 0 h/1 h or 0 h/2 h high-sensitivity troponin pathway<sup>1</sup>. A significant rise or fall above the assay-specific threshold supports acute myocardial injury<sup>2</sup>.</div>
+    <div class="src" style="margin-top:14px"><div><b>1 · ESC 2023 ACS guidelines</b>Eur Heart J · version 2023 · checked Nov 2026</div><div><b>2 · Fourth Universal Definition of MI</b>Consensus · 2018</div></div>
+    <p style="margin-top:14px"><span class="badge">High confidence · consistent guidance</span></p>
+    <div class="lim"><b>Limits.</b> Thresholds are assay-specific. Interpret with symptom timing, ECG and renal function.</div>
+    <p class="k" style="margin-top:14px">Reviewed by a cardiologist · 3 Oct 2026 · Content v4.2</p></div>
+</div></section>
+
+<section id="safety"><div class="w">
+  <div class="hd rv"><span class="ey">Safety and governance</span><h2>Designed for the standards <span class="gt">healthcare requires.</span></h2></div>
+  <div class="four">
+    <div class="g lift rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6"/></svg></div><h3>Evidence governance</h3><p>Answers rest on named, dated sources.</p><ul><li>Sources attached</li><li>Content versioning</li></ul></div>
+    <div class="g lift rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Clinical review</h3><p>Written, reviewed and corrected by practising clinicians.</p><ul><li>Error reporting</li><li>Tracked review</li></ul></div>
+    <div class="g lift rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Security and access</h3><p>Controls designed for institutions.</p><ul><li>Role-based access</li><li>Encryption and audit trail</li></ul></div>
+    <div class="g lift rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></div><h3>Transparent limitations</h3><p>Every answer says what it can’t tell you.</p><ul><li>Limitations stated</li><li>Missing context shown</li></ul></div>
+  </div>
+  <p class="note">ClinicalBeat supports education and clinical decision-making. It does not replace professional medical judgment.</p>
+</div></section>
+
+<section id="pricing"><div class="w">
+  <div class="hd rv"><span class="ey">Plans</span><h2>Start as an individual. <span class="gt">Scale across your institution.</span></h2></div>
+  <div class="plans">
+    <div class="g lift rv"><span class="k">For individuals</span><h3>Student</h3><div class="big">Free to start</div><p>Plus for full access</p><ul><li>Evidence-cited AI tutor</li><li>Question bank and spaced repetition</li><li>Virtual patients, starter set</li><li>Readiness score</li></ul><a class="btn ghost" href="/index.html?auth=signup&role=student" target="_top">Start learning</a></div>
+    <div class="g lift hot rv"><div class="row"><span class="k">For individuals</span><span class="badge">Most chosen by clinicians</span></div><h3 style="margin-top:8px">Professional</h3><div class="big">Free trial</div><p>Individual licence</p><ul><li>Evidence engine with case workspaces</li><li>Guideline change alerts</li><li>CME and logbook export</li><li>Priority error review</li></ul><a class="btn" href="/index.html?auth=signup&role=doctor" target="_top">Start free trial</a></div>
+    <div class="g lift rv"><div class="row"><span class="k">For institutions</span><span class="chip c-b">Pilot available</span></div><h3 style="margin-top:8px">Institution</h3><div class="big">Custom licence</div><p>Built around your programme</p><ul><li>Student access for every learner</li><li>Faculty and cohort dashboards</li><li>Curriculum and competency mapping</li><li>SSO, LTI and onboarding support</li></ul><a class="btn ghost" href="#demo">Contact us</a></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="w">
+  <div class="g demo rv">
+    <div><span class="ey">Request a demo</span><h2 class="h2">Bring evidence-led clinical intelligence to your <span class="gt">learners and clinicians.</span></h2>
+      <p>Explore ClinicalBeat with a guided product demonstration tailored to your programme, institution or clinical team.</p>
+      <ul><li>Guided demo for faculty and leadership</li><li>Curriculum and competency mapping workshop</li><li>Pilot with a cohort of your choice</li></ul></div>
+    <div><form class="form" id="demo-request-form">
+      <label class="f">Full name *<input name="full_name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your full name"></label>
+      <label class="f">Work email *<input name="work_email" type="email" autocomplete="email" required maxlength="254" placeholder="name@university.edu"></label>
+      <label class="f">Institution or organisation *<input name="institution" required minlength="2" maxlength="180" placeholder="Your institution"></label>
+      <label class="f">Role<input name="role" required minlength="2" maxlength="100" placeholder="Dean, faculty, clinician"></label>
+      <label class="f">Enquiry type<select name="enquiry_type"><option value="demo">Demo request</option><option value="pilot">Pilot programme</option><option value="partnership">Partnership</option></select></label>
+      <label class="f">Number of learners<select name="learner_count"><option value="">Choose a range</option><option>Under 250</option><option>250–1,000</option><option>More than 1,000</option></select></label>
+      <label class="f full">What would you like to achieve?<textarea name="goals" maxlength="2000" placeholder="Tell us what you would like to explore."></textarea></label>
+      <label class="f" aria-hidden="true" style="position:absolute;left:-10000px">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="f full"><button class="btn" id="demo-request-submit" type="submit">Send request</button><span id="demo-request-status" role="status" aria-live="polite" hidden></span></div>
+      </form>
+      <p class="k" style="margin-top:12px">Static client preview only. This form does not submit or store requests.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w"><div class="disc"><b style="color:var(--ink)">ClinicalBeat</b> · Clinical intelligence for medical education and practice. A platform of SCIVYT Research Technologies.<br>Hyderabad, India · Bishkek, Kyrgyzstan · United States</div>
+  <div>© 2026 SCIVYT Research Technologies Pvt. Ltd.<br>For education and decision support. Not a substitute for professional medical judgment.</div></div></footer>
+<script>
+(() => {
+  const form = document.getElementById('demo-request-form');
+  if (!form) return;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const status = document.getElementById('demo-request-status');
+    status.hidden = false;
+    status.textContent = 'Static client preview only. Your request was not sent.';
+  });
+})();
+</script></body>
+</html>

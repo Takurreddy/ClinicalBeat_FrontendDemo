@@ -1,0 +1,129 @@
+{
+  "notice": "Synthetic demo profiles only. These are not authenticated accounts.",
+  "users": [
+    {
+      "id": "demo-doctor",
+      "name": "Dr. Marcus Vance",
+      "full_name": "Dr. Marcus Vance",
+      "email": "dr.marcus.vance@example.com",
+      "role": "doctor"
+    },
+    {
+      "id": "demo-patient",
+      "name": "Jane Doe",
+      "full_name": "Jane Doe",
+      "email": "jane.doe@example.com",
+      "role": "patient"
+    },
+    {
+      "id": "demo-student",
+      "name": "Alex Rivera",
+      "full_name": "Alex Rivera",
+      "email": "alex.rivera@example.com",
+      "role": "student"
+    }
+  ],
+  "records": {
+    "patient": {
+      "diary": [
+        {
+          "id": "demo-patient-diary-1",
+          "owner_id": "demo-patient",
+          "kind": "diary",
+          "state": "private",
+          "revision": 1,
+          "payload": {
+            "date": "2026-12-01",
+            "severity": "Mild",
+            "symptoms": "Illustrative demo entry",
+            "notes": "Synthetic sample only; not a real health record."
+          }
+        }
+      ],
+      "medicine": [
+        {
+          "id": "demo-patient-medicine-1",
+          "owner_id": "demo-patient",
+          "kind": "medicine",
+          "state": "private",
+          "revision": 1,
+          "payload": {
+            "name": "Example item",
+            "dose": "Sample only",
+            "frequency": "Not a prescription",
+            "purpose": "Illustrative demo data"
+          }
+        }
+      ],
+      "reminder": [
+        {
+          "id": "demo-patient-reminder-1",
+          "owner_id": "demo-patient",
+          "kind": "reminder",
+          "state": "private",
+          "revision": 1,
+          "payload": {
+            "medicine_id": "demo-patient-medicine-1",
+            "label": "Example reminder",
+            "time": "09:00",
+            "timezone": "Asia/Kolkata",
+            "enabled": false
+          }
+        }
+      ],
+      "care_contact": [
+        {
+          "id": "demo-patient-contact-1",
+          "owner_id": "demo-patient",
+          "kind": "care_contact",
+          "state": "private",
+          "revision": 1,
+          "payload": {
+            "name": "Demo contact",
+            "relationship": "Sample only",
+            "email": "contact@example.com"
+          }
+        }
+      ]
+    },
+    "doctor": {
+      "case": [
+        {
+          "id": "demo-doctor-case-1",
+          "owner_id": "demo-doctor",
+          "kind": "case",
+          "state": "open",
+          "revision": 1,
+          "payload": {
+            "title": "Illustrative case workspace",
+            "patient_label": "Synthetic patient",
+            "summary": "Sample only; no real patient information.",
+            "symptoms": "Demo case",
+            "differential": "Illustrative content only",
+            "notes": "",
+            "evidence": [],
+            "timeline": []
+          }
+        }
+      ],
+      "research_topic": [],
+      "bookmark": []
+    },
+    "student": {
+      "research_topic": [
+        {
+          "id": "demo-student-topic-1",
+          "owner_id": "demo-student",
+          "kind": "research_topic",
+          "state": "private",
+          "revision": 1,
+          "payload": {
+            "topic": "Example study topic",
+            "last_checked": null
+          }
+        }
+      ],
+      "bookmark": []
+    }
+  }
+}
