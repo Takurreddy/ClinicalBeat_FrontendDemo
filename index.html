@@ -2152,6 +2152,83 @@ body:has(#encounter-studio[open]){overflow:hidden}
     .cd:hover,.action-card:hover,.portal-card:hover,.metric-card:hover,.bookkr-card:hover,
     .bt:not(.o):hover,.ib:hover,.sidebar-toggle-btn:hover,.nav-btn:hover { transform:none!important; }
   }
+  #page-home { padding:clamp(18px,3vw,34px); }
+  .dashboard-intro {
+    position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    align-items:center; gap:28px; overflow:hidden; padding:clamp(26px,4vw,42px);
+    margin-bottom:30px; border:1px solid rgba(255,255,255,.34); border-radius:28px;
+    color:#fff; background:linear-gradient(118deg,#123A78 0%,#1767B8 56%,#12836F 100%);
+    box-shadow:0 24px 58px rgba(13,66,139,.24);
+  }
+  .dashboard-intro::after {
+    content:""; position:absolute; z-index:-1; width:360px; aspect-ratio:1; right:-96px; top:-230px;
+    border:1px solid rgba(255,255,255,.18); border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);
+    box-shadow:0 0 0 38px rgba(255,255,255,.035),0 0 0 78px rgba(255,255,255,.025);
+  }
+  .dashboard-intro-copy { min-width:0; }
+  .dashboard-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:14px; color:rgba(255,255,255,.76); font-size:11px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+  .dashboard-eyebrow span { padding:4px 8px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:rgba(255,255,255,.12); letter-spacing:.08em; }
+  .dashboard-intro h2 { margin:0 0 8px; color:#fff; font-size:clamp(27px,3.8vw,40px); font-weight:750; line-height:1.12; letter-spacing:-.045em; }
+  .dashboard-intro p { max-width:650px; margin:0; color:rgba(255,255,255,.82); font-size:14px; line-height:1.65; }
+  .dashboard-status-row { display:flex; align-items:center; gap:8px; margin-top:20px; color:rgba(255,255,255,.82); font-size:12px; }
+  .dashboard-status-dot { width:8px; height:8px; flex:none; border-radius:50%; background:#77E0B4; box-shadow:0 0 0 4px rgba(119,224,180,.15); }
+  .dashboard-primary-action {
+    display:grid; gap:6px; min-width:190px; padding:16px 18px; border:1px solid rgba(255,255,255,.44);
+    border-radius:18px; color:#123A78; background:rgba(255,255,255,.94); text-align:left;
+    box-shadow:0 14px 32px rgba(4,28,66,.18); cursor:pointer;
+    transition:transform .24s ease,box-shadow .24s ease,background .24s ease;
+  }
+  .dashboard-primary-action span { color:#52667F; font-size:11px; font-weight:650; }
+  .dashboard-primary-action strong { font-size:14px; font-weight:750; }
+  .dashboard-primary-action:hover { transform:translateY(-3px); background:#fff; box-shadow:0 19px 38px rgba(4,28,66,.24); }
+  .dashboard-section-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:30px 0 14px; }
+  .dashboard-section-heading h3 { margin:0; color:var(--ink); font-size:17px; font-weight:750; letter-spacing:-.02em; }
+  .dashboard-section-heading p { margin:3px 0 0; color:var(--m); font-size:12px; }
+  .dash-metrics-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:4px; }
+  .metric-card { min-width:0; padding:18px 18px 16px; border-radius:19px; }
+  .metric-card .label { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .metric-card .val { overflow-wrap:anywhere; font-size:clamp(20px,2.4vw,27px); letter-spacing:-.04em; }
+  .metric-card .metric-note { margin-top:5px; color:var(--m); font-size:11px; line-height:1.45; }
+  .dash-actions-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:28px; }
+  #home-actions-container .action-card { width:100%; min-width:0; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  #home-actions-container .action-card .act-icon { display:grid; place-items:center; width:42px; height:42px; margin-bottom:16px; border:1px solid var(--border); border-radius:14px; background:var(--p-light); font-size:20px; }
+  #home-actions-container .action-card p { margin-top:5px; }
+  #page-home .dashboard-quick-panel { padding:22px; border:1px solid var(--border); border-radius:22px; background:color-mix(in srgb,var(--glass) 88%,transparent); box-shadow:var(--sh); backdrop-filter:blur(18px) saturate(145%); }
+  #page-home .dashboard-quick-panel h3 { margin:0 0 4px; font-size:16px; }
+  #page-home .dashboard-quick-panel p { margin:0 0 14px; color:var(--m); font-size:12px; }
+  #page-home .dashboard-quick-panel form { display:flex; gap:10px; }
+  @media(max-width:1050px) { .dash-metrics-grid,.dash-actions-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:680px) {
+    #page-home { padding:16px; }
+    .dashboard-intro { grid-template-columns:1fr; gap:20px; padding:24px; border-radius:22px; }
+    .dashboard-primary-action { width:100%; }
+    .dashboard-section-heading { align-items:start; flex-direction:column; gap:4px; }
+    .dash-metrics-grid,.dash-actions-grid { grid-template-columns:1fr; gap:10px; }
+    #page-home .dashboard-quick-panel form { flex-direction:column; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .dashboard-primary-action { transition:none; }
+    .dashboard-primary-action:hover { transform:none; }
+  }
+  .demo-profile-list { display:grid; gap:10px; margin-top:18px; }
+  .demo-profile-card {
+    display:flex; align-items:center; gap:12px; width:100%; padding:13px;
+    border:1px solid var(--border); border-radius:16px; background:color-mix(in srgb,var(--glass) 88%,transparent);
+    color:var(--ink); text-align:left; cursor:pointer;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+  }
+  .demo-profile-card:hover,.demo-profile-card.recommended {
+    transform:translateY(-2px); border-color:var(--border2); background:var(--sf);
+    box-shadow:0 12px 26px rgba(15,68,161,.12);
+  }
+  .demo-profile-avatar { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:14px; background:var(--p-light); font-size:20px; }
+  .demo-profile-copy { display:grid; min-width:0; gap:2px; flex:1; }
+  .demo-profile-copy strong { font-size:13px; font-weight:750; }
+  .demo-profile-copy small { overflow:hidden; color:var(--m); font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+  .demo-profile-open { color:var(--p); font-size:11px; font-weight:750; white-space:nowrap; }
+  .demo-auth-note { margin:12px 0 0; color:var(--m); font-size:12px; line-height:1.55; text-align:center; }
+  @media(prefers-reduced-motion:reduce) { .demo-profile-card { transition:none; } .demo-profile-card:hover { transform:none; } }
 </style>
 
 </head>
@@ -2296,33 +2373,37 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
         <!-- ──────────────── PAGE 1: HOME DASHBOARD ──────────────── -->
         <div class="app-page active" id="page-home">
-          <button class="bt o" onclick="EncounterStudio.open(({patient:'Patient',doctor:'Doctor',student:'Student'})[String(currentUser?.role).toLowerCase()] || 'Patient','Dashboard')">Open demo encounter workspace</button>
-          <div class="dash-welcome-card">
-            <div>
+          <section class="dashboard-intro">
+            <div class="dashboard-intro-copy">
+              <div class="dashboard-eyebrow">YOUR WORKSPACE <span>DEMO PREVIEW</span></div>
               <h2 id="home-welcome-text">Welcome back, Takur</h2>
               <p id="home-role-desc">Your clinical health workspace is active. Start an AI consultation, review medicine safety, or locate nearby accredited care facilities.</p>
+              <div class="dashboard-status-row"><span class="dashboard-status-dot" aria-hidden="true"></span><span id="home-role-label">Patient workspace</span><span aria-hidden="true">·</span><span>Synthetic sample data</span></div>
             </div>
-            <button class="bt" style="background:#fff; color:var(--a); border:none;" onclick="switchAppPage('page-consult')">
-              Start AI Consultation →
+            <button class="dashboard-primary-action" type="button" onclick="openDashboardPrimaryAction()">
+              <span>YOUR NEXT STEP</span>
+              <strong id="home-primary-action-label">Open Health Diary →</strong>
             </button>
-          </div>
+          </section>
 
-          <!-- Role Metrics Grid -->
+          <div class="dashboard-section-heading">
+            <div><h3>Your snapshot</h3><p>Demo data is kept separate for each profile.</p></div>
+          </div>
           <div class="dash-metrics-grid" id="home-metrics-container"></div>
 
-          <!-- Role Actions Grid -->
-          <h3 style="font-size:18px; font-weight:700; margin-bottom:16px;">Clinical Tools & Shortcuts</h3>
+          <div class="dashboard-section-heading">
+            <div><h3 id="home-actions-heading">Continue your care</h3><p id="home-actions-subheading">Shortcuts tailored to this demo profile.</p></div>
+          </div>
           <div class="dash-actions-grid" id="home-actions-container"></div>
 
-          <!-- Quick Consultation Bar -->
-          <div style="background:var(--sf); border:1px solid var(--l); border-radius:20px; padding:24px; box-shadow:var(--sh);">
-            <h3 style="font-size:17px; font-weight:700; margin-bottom:6px;">Instant Clinical Inquiry</h3>
-            <p style="color:var(--m); font-size:13px; margin-bottom:16px;">Enter symptoms, medications, or clinical questions for instant differential triage.</p>
+          <section class="dashboard-quick-panel">
+            <h3>Try the consultation workspace</h3>
+            <p>Explore the interface with a general question. This preview is not a medical service.</p>
             <form onsubmit="handleQuickConsultSubmit(event)" style="display:flex; gap:10px;">
-              <input type="text" id="quick-consult-input" class="form-input" placeholder="e.g. Sharp chest pain radiating to left arm, shortness of breath..." required />
-              <button type="submit" class="bt">Analyze Symptoms →</button>
+              <input type="text" id="quick-consult-input" class="form-input" placeholder="e.g. What should I bring to a routine appointment?" required />
+              <button type="submit" class="bt">Open consultation →</button>
             </form>
-          </div>
+          </section>
         </div>
 
         <!-- ──────────────── PAGE 2: AI CONSULTATION & CHAT WORKSPACE ──────────────── -->
@@ -3577,56 +3658,26 @@ body:has(#encounter-studio[open]){overflow:hidden}
         <button class="ib" onclick="closeAuthModal()" style="width:32px; height:32px;">✕</button>
       </div>
 
-      <div class="modal-tabs">
-        <button class="modal-tab-btn active" id="tab-btn-signin" onclick="switchAuthTab('signin')">Sign In</button>
-        <button class="modal-tab-btn" id="tab-btn-signup" onclick="switchAuthTab('signup')">Create Account</button>
-      </div>
-
-      <!-- Role Selection -->
-      <label class="form-label">Select Your Role & Workspace</label>
-      <div class="role-selection-grid">
-        <label class="role-radio-label selected" id="role-opt-patient">
-          <input type="radio" name="auth-role" value="patient" checked onchange="updateRoleRadioUi()" />
-          👤 Patient
-        </label>
-        <label class="role-radio-label" id="role-opt-doctor">
-          <input type="radio" name="auth-role" value="doctor" onchange="updateRoleRadioUi()" />
-          🩺 Doctor
-        </label>
-        <label class="role-radio-label" id="role-opt-student">
-          <input type="radio" name="auth-role" value="student" onchange="updateRoleRadioUi()" />
-          🎓 Student
-        </label>
-      </div>
-
-      <form onsubmit="handleAuthSubmit(event)">
-        <p style="font-size:13px;color:var(--m);text-align:center">This frontend preview does not accept passwords. Choose a simulated profile below.</p>
-        <div class="form-group" id="group-name" style="display:none;">
-          <label class="form-label">Full Name</label>
-          <input type="text" id="auth-name" class="form-input" placeholder="Available after authentication is configured" disabled />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input type="email" id="auth-email" class="form-input" placeholder="Disabled in frontend preview" autocomplete="username" disabled />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" id="auth-password" class="form-input" placeholder="Authentication will be connected later" autocomplete="current-password" disabled />
-        </div>
-        <button type="button" class="bt" id="auth-submit-btn" style="width:100%; min-height:48px; margin-top:8px;" disabled>
-          Sign-in coming later
+      <h2 style="margin:0 0 6px;font-size:22px;letter-spacing:-.03em">Choose your workspace</h2>
+      <p id="auth-modal-description" class="demo-auth-note" style="margin:0 0 16px;text-align:left">Select one of the synthetic demo profiles. No password or real account is used.</p>
+      <div class="demo-profile-list" aria-label="Demo profiles">
+        <button type="button" class="demo-profile-card" data-demo-role="patient" onclick="quickDemoPatientLogin()">
+          <span class="demo-profile-avatar" aria-hidden="true">👤</span>
+          <span class="demo-profile-copy"><strong>Jane Doe</strong><small>Patient workspace · jane.doe@example.com</small></span>
+          <span class="demo-profile-open">Open →</span>
         </button>
-      </form>
-      <div id="auth-error-msg" style="margin-top:12px; font-size:13px; color:#DC2626; text-align:center; display:none;"></div>
-      <!-- Quick Demo Sign-In Buttons -->
-      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--l); text-align:center;">
-        <div style="font-size:11px; font-weight:700; color:var(--m); text-transform:uppercase; margin-bottom:8px;">Choose a simulated demo profile</div>
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="bt sm o" onclick="quickDemoDoctorLogin()">🩺 Dr. Marcus Vance</button>
-          <button type="button" class="bt sm o" onclick="quickDemoPatientLogin()">👤 Jane Doe</button>
-          <button type="button" class="bt sm o" onclick="quickDemoStudentLogin()">🎓 Alex Rivera</button>
-        </div>
+        <button type="button" class="demo-profile-card" data-demo-role="doctor" onclick="quickDemoDoctorLogin()">
+          <span class="demo-profile-avatar" aria-hidden="true">🩺</span>
+          <span class="demo-profile-copy"><strong>Dr. Marcus Vance</strong><small>Doctor workspace · dr.marcus.vance@example.com</small></span>
+          <span class="demo-profile-open">Open →</span>
+        </button>
+        <button type="button" class="demo-profile-card" data-demo-role="student" onclick="quickDemoStudentLogin()">
+          <span class="demo-profile-avatar" aria-hidden="true">🎓</span>
+          <span class="demo-profile-copy"><strong>Alex Rivera</strong><small>Student workspace · alex.rivera@example.com</small></span>
+          <span class="demo-profile-open">Open →</span>
+        </button>
       </div>
+      <p class="demo-auth-note">These are browser-only previews. Nothing here creates an account or saves real health data.</p>
     </div>
   </div>
 
@@ -3850,7 +3901,8 @@ body:has(#encounter-studio[open]){overflow:hidden}
       if (elProfAvatar) elProfAvatar.textContent = initial;
 
       const elWelcome = $('#home-welcome-text');
-      if (elWelcome) elWelcome.textContent = 'Welcome back, ' + displayName.split(' ')[0];
+      const greetingName = /^Dr\.\s/i.test(displayName) ? displayName.split(/\s+/).slice(0, 2).join(' ') : displayName.split(' ')[0];
+      if (elWelcome) elWelcome.textContent = 'Welcome back, ' + greetingName;
 
       // Update role UI & sidebar navigation
       applyRoleToApp((user.role || 'patient').toLowerCase());
@@ -3972,40 +4024,6 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <button class="nav-btn danger-link" onclick="logoutUser()"><span class="icon">🚪</span> Sign Out</button>
         `;
 
-        if (metricsContainer) {
-          metricsContainer.innerHTML = `
-            <div class="metric-card"><div class="label">Demo Clinician</div><div class="val" style="font-size:18px; color:var(--p);">Simulated</div></div>
-            <div class="metric-card"><div class="label">Case Workspace</div><div class="val" style="color:var(--green);">Sample Data</div></div>
-            <div class="metric-card"><div class="label">NPI Registry</div><div class="val" style="font-size:16px;">Not Connected</div></div>
-            <div class="metric-card"><div class="label">Governance Tools</div><div class="val" style="color:var(--p); font-size:16px;">Preview Only</div></div>
-          `;
-        }
-
-        if (actionsContainer) {
-          actionsContainer.innerHTML = `
-            <div class="action-card" onclick="switchAppPage('page-cases')">
-              <div class="act-icon">📂</div>
-              <h3>Doctor Case Workspace</h3>
-              <p>Manage patient cases, differentials, progress timelines, and link patient accounts.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-consult')">
-              <div class="act-icon">🩺</div>
-              <h3>Clinical AI Differential</h3>
-              <p>Consult diagnostic considerations, ICD-10 suggestions, and evidence citations.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-drugs')">
-              <div class="act-icon">💊</div>
-              <h3>Drug Comparison Matrix</h3>
-              <p>Side-by-side pharmacological analysis across 10 clinical parameters.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-calculators')">
-              <div class="act-icon">🧮</div>
-              <h3>Clinical Calculators</h3>
-              <p>ASCVD 10-year risk, GFR, Wells DVT, and CHA₂DS₂-VASc calculators.</p>
-            </div>
-          `;
-        }
-
       } else if (role === 'student') {
         if (roleBadge) {
           roleBadge.textContent = 'Student Academy';
@@ -4029,40 +4047,6 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <button class="nav-btn" onclick="switchAppPage('page-profile')" id="nav-btn-profile"><span class="icon">👤</span> Student Profile</button>
           <button class="nav-btn danger-link" onclick="logoutUser()"><span class="icon">🚪</span> Sign Out</button>
         `;
-
-        if (metricsContainer) {
-          metricsContainer.innerHTML = `
-            <div class="metric-card"><div class="label">Learning Workspace</div><div class="val">Demo Profile</div></div>
-            <div class="metric-card"><div class="label">Disease Directory</div><div class="val">Preview Only</div></div>
-            <div class="metric-card"><div class="label">Assessment Content</div><div class="val">Not Connected</div></div>
-            <div class="metric-card"><div class="label">Research</div><div class="val">Sample Data</div></div>
-          `;
-        }
-
-        if (actionsContainer) {
-          actionsContainer.innerHTML = `
-            <div class="action-card" onclick="switchAppPage('page-consult')">
-              <div class="act-icon">💬</div>
-              <h3>AI Socratic Tutor</h3>
-              <p>Preview the student consultation workspace.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-directory')">
-              <div class="act-icon">🩺</div>
-              <h3>Disease Directory</h3>
-              <p>Explore the student-focused directory view.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-calculators')">
-              <div class="act-icon">🧮</div>
-              <h3>Clinical Calculators</h3>
-              <p>Open the student calculator preview.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-assessment')">
-              <div class="act-icon">🧠</div>
-              <h3>Student Assessment</h3>
-              <p>Assessment content will be connected later.</p>
-            </div>
-          `;
-        }
 
       } else {
         // Patient Role (Default)
@@ -4092,42 +4076,94 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <button class="nav-btn danger-link" onclick="logoutUser()"><span class="icon">🚪</span> Sign Out</button>
         `;
 
-        if (metricsContainer) {
-          metricsContainer.innerHTML = `
-            <div class="metric-card"><div class="label">Health Consultations</div><div class="val">Preview Only</div></div>
-            <div class="metric-card"><div class="label">Medication Safety</div><div class="val">Demo UI</div></div>
-            <div class="metric-card"><div class="label">Appointments</div><div class="val" id="metric-apt-val" style="font-size:20px; font-weight:700;">No sample bookings</div></div>
-            <div class="metric-card"><div class="label">Emergency Notice</div><div class="val" style="color:var(--danger); font-size:18px;">Dial 911</div></div>
-          `;
-        }
-
-        if (actionsContainer) {
-          actionsContainer.innerHTML = `
-            <div class="action-card" onclick="switchAppPage('page-consult')">
-              <div class="act-icon">💬</div>
-              <h3>Start AI Consultation</h3>
-              <p>Describe your symptoms for instant clinical triage and evidence-based guidance.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-medicines')">
-              <div class="act-icon">💊</div>
-              <h3>Medicines & Reminders</h3>
-              <p>Daily dosage schedules, adherence tracker, and safety interaction alerts.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-places')">
-              <div class="act-icon">🏥</div>
-              <h3>Find Doctors & Clinics</h3>
-              <p>Search verified physicians, star reviews, and nearby accredited clinics.</p>
-            </div>
-            <div class="action-card" onclick="switchAppPage('page-reports')">
-              <div class="act-icon">📁</div>
-              <h3>Explain Lab Report</h3>
-              <p>Upload blood tests or clinical reports for a plain-English explanation.</p>
-            </div>
-          `;
-        }
       }
 
+      renderDashboardForRole(role, metricsContainer, actionsContainer);
       updateSidebarActiveNav();
+    }
+
+    function renderDashboardForRole(role, metricsContainer, actionsContainer) {
+      const count = kind => Array.isArray(frontendDemoData[kind]) ? frontendDemoData[kind].length : 0;
+      const profiles = {
+        patient: {
+          workspace: 'Patient workspace',
+          primaryAction: 'Review health diary →',
+          actionHeading: 'Your health, at a glance',
+          actionSubheading: 'Private sample records and everyday care tools.',
+          metrics: [
+            ['Health diary', count('diary'), count('diary') === 1 ? 'synthetic sample entry' : 'synthetic sample entries'],
+            ['Medicine list', count('medicine'), count('medicine') === 1 ? 'illustrative item' : 'illustrative items'],
+            ['Reminders', count('reminder'), 'Preview only · no alerts are scheduled'],
+            ['Appointments', '0', 'No sample appointments']
+          ],
+          actions: [
+            ['page-diary', '📔', 'Health diary', 'Review the synthetic symptom entry and explore the diary interface.'],
+            ['page-medicines', '💊', 'Medicine list', 'Explore the example item and reminder controls.'],
+            ['page-appointments', '📅', 'Appointments', 'Review the appointment area; no bookings are stored.'],
+            ['page-consult', '💬', 'Consultation', 'Explore the clinical chat interface with a general question.']
+          ]
+        },
+        doctor: {
+          workspace: 'Doctor workspace',
+          primaryAction: 'Open case workspace →',
+          actionHeading: 'Practice overview',
+          actionSubheading: 'A fictional case and tools for an interface walkthrough.',
+          metrics: [
+            ['Demo cases', count('case'), 'Fictional case records'],
+            ['Research topics', count('research_topic'), 'Saved in this demo profile'],
+            ['Registry checks', 'Preview', 'No external lookup in this preview'],
+            ['Clinical tools', 'Ready', 'Calculators and consultation']
+          ],
+          actions: [
+            ['page-cases', '📂', 'Case workspace', 'Open the fictional case, review its notes, and explore the case layout.'],
+            ['page-consult', '🩺', 'Clinical consultation', 'Explore the clinician-facing consultation workspace.'],
+            ['page-calculators', '🧮', 'Clinical calculators', 'Open available scoring and calculator previews.'],
+            ['page-evidence', '📚', 'Evidence & research', 'Explore the literature and saved research area.']
+          ]
+        },
+        student: {
+          workspace: 'Student workspace',
+          primaryAction: 'Continue with the tutor →',
+          actionHeading: 'Learning overview',
+          actionSubheading: 'Sample study data and educational tools for this profile.',
+          metrics: [
+            ['Study topics', count('research_topic'), 'Saved for this demo profile'],
+            ['Bookmarks', count('bookmark'), 'No personal data is used'],
+            ['Calculators', 'Available', 'Educational previews'],
+            ['Assessment', 'Not set up', 'Requires institution-provided content']
+          ],
+          actions: [
+            ['page-consult', '💬', 'Socratic tutor', 'Explore the student consultation workspace.'],
+            ['page-directory', '🩺', 'Disease directory', 'Browse the educational condition directory.'],
+            ['page-calculators', '🧮', 'Clinical calculators', 'Practice with available calculator previews.'],
+            ['page-evidence', '📚', 'Research topics', 'Open your sample study topic and literature tools.']
+          ]
+        }
+      };
+      const profile = profiles[role] || profiles.patient;
+      const workspaceLabel = $('#home-role-label');
+      const primaryActionLabel = $('#home-primary-action-label');
+      const actionHeading = $('#home-actions-heading');
+      const actionSubheading = $('#home-actions-subheading');
+      if (workspaceLabel) workspaceLabel.textContent = profile.workspace;
+      if (primaryActionLabel) primaryActionLabel.textContent = profile.primaryAction;
+      if (actionHeading) actionHeading.textContent = profile.actionHeading;
+      if (actionSubheading) actionSubheading.textContent = profile.actionSubheading;
+      if (metricsContainer) {
+        metricsContainer.innerHTML = profile.metrics.map(([label, value, note]) =>
+          `<article class="metric-card"><div class="label">${escapeHtml(label)}</div><div class="val">${escapeHtml(String(value))}</div><div class="metric-note">${escapeHtml(note)}</div></article>`
+        ).join('');
+      }
+      if (actionsContainer) {
+        actionsContainer.innerHTML = profile.actions.map(([page, icon, title, description]) =>
+          `<button type="button" class="action-card" onclick="switchAppPage('${page}')"><span class="act-icon" aria-hidden="true">${icon}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p></button>`
+        ).join('');
+      }
+    }
+
+    function openDashboardPrimaryAction() {
+      const destinations = {patient:'page-diary', doctor:'page-cases', student:'page-consult'};
+      switchAppPage(destinations[currentUser?.role] || 'page-home');
     }
 
     function updateSidebarActiveNav() {
@@ -4502,44 +4538,21 @@ body:has(#encounter-studio[open]){overflow:hidden}
       }
     }
 
-    /* ── AUTH MODAL ── */
-    let currentAuthMode = 'signin';
-
+    /* ── DEMO PROFILE PICKER ── */
     function openAuthModal(mode, rolePref) {
-      currentAuthMode = mode || 'signin';
-      switchAuthTab(currentAuthMode);
-      if (rolePref) {
-        const rad = $(`input[name="auth-role"][value="${rolePref}"]`);
-        if (rad) {
-          rad.checked = true;
-          updateRoleRadioUi();
-        }
-      }
+      const description = $('#auth-modal-description');
+      if (description) description.textContent = mode === 'signup'
+        ? 'Account creation is not connected in this static preview. Choose a synthetic profile to explore its workspace.'
+        : 'Select one of the synthetic demo profiles. No password or real account is used.';
+      $$('.demo-profile-card').forEach(card => {
+        card.classList.toggle('recommended', card.dataset.demoRole === rolePref);
+      });
       $('#auth-modal').style.display = 'flex';
     }
 
     function closeAuthModal() {
       $('#auth-modal').style.display = 'none';
-      $('#auth-error-msg').style.display = 'none';
-    }
-
-    function switchAuthTab(mode) {
-      currentAuthMode = mode;
-      $('#tab-btn-signin').classList.toggle('active', mode === 'signin');
-      $('#tab-btn-signup').classList.toggle('active', mode === 'signup');
-      $('#group-name').style.display = mode === 'signup' ? 'block' : 'none';
-      $('#auth-submit-btn').textContent = mode === 'signup' ? 'Create Account →' : 'Sign In →';
-    }
-
-    function updateRoleRadioUi() {
-      const selected = $('input[name="auth-role"]:checked').value;
-      $$('.role-radio-label').forEach(lbl => lbl.classList.remove('selected'));
-      $('#role-opt-' + selected).classList.add('selected');
-    }
-
-    function handleAuthSubmit(e) {
-      e.preventDefault();
-      toast('Choose a simulated demo profile. Real sign-in is not connected yet.');
+      $$('.demo-profile-card').forEach(card => card.classList.remove('recommended'));
     }
 
     /* ── HERO & LANDING SCRIPTS (EXACT FROM ORIGINAL FILE) ── */
