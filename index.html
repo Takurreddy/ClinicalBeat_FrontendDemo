@@ -4033,7 +4033,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
         navContainer.innerHTML = `
           <div class="sidebar-section-title">CLINICAL WORKSPACE</div>
-          <button class="nav-btn" onclick="switchAppPage('page-home')" id="nav-btn-home"><span class="icon">🏠</span> Command Centre</button>
+          <button class="nav-btn" onclick="switchAppPage('page-home')" id="nav-btn-home"><span class="icon">🏠</span> Home</button>
           <button class="nav-btn" onclick="switchAppPage('page-cases')" id="nav-btn-cases"><span class="icon">📂</span> Doctor Cases & Patients</button>
           <button class="nav-btn" onclick="switchAppPage('page-consult')" id="nav-btn-consult"><span class="icon">🩺</span> Clinical AI Consultation</button>
           <button class="nav-btn" onclick="switchAppPage('page-drugs')" id="nav-btn-drugs"><span class="icon">💊</span> Medicines & Comparison</button>
@@ -4416,7 +4416,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       {keys:['symptom','checker','triage','consult','chat','ai assistant','ask ai'], title:'AI Consultation / Symptom Checker', page:'page-consult', public:'#assistant', selector:'#consult-prompt-input', role:'any',
        steps:['Open AI Consultation from the left workspace menu.','Describe symptoms or ask a clinical question.','Use voice or report upload for supported inputs.','Review the triage and follow-up options.']},
       {keys:['home','dashboard','command centre','learn home'], title:'Home Dashboard', page:'page-home', public:'#home', role:'any',
-       steps:['Use the left sidebar.','Select Home, Command Centre, or Learn Home according to your role.','Your dashboard contains shortcuts for role-specific tools.']},
+        steps:['Use the left sidebar.','Select Home to open your role-specific dashboard.','Your dashboard contains shortcuts for role-specific tools.']},
       {keys:['medicine','medicines','drug','interaction','fda','rxnorm','pharmacy'], title:'Medicines and Drug Safety', page:'page-drugs', public:'#features', selector:'#drug-search-input', role:'any',
        steps:['Open Medicines & Safety or Drug Interaction Matrix from the left sidebar.','Enter a drug name for warnings, or enter two drugs for interaction checks.','Review the displayed clinical precautions and consult a professional where needed.']},
       {keys:['hospital','clinic','nearby','doctor','facility','find care','urgent care'], title:'Find Healthcare Facilities', page:'page-places', public:'#roles', selector:'#places-location-input', role:'patient',
@@ -6034,7 +6034,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         <div style="margin-top:16px; padding:12px 14px; background:var(--bg); border:1px solid var(--l); border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="tour-jump-icon" style="font-size:18px;">🏠</span>
-            <span id="tour-jump-label" style="font-size:13px; font-weight:600; color:var(--ink);">Command Centre</span>
+            <span id="tour-jump-label" style="font-size:13px; font-weight:600; color:var(--ink);">Home</span>
           </div>
           <button class="bt sm o" id="btn-tour-jump" onclick="handleTourJump()" style="font-size:12px; font-weight:700;">🚀 Jump There Now</button>
         </div>
@@ -7836,6 +7836,7 @@ const EncounterStudio = (() => {
   .app-scroll-down:focus-visible { outline:3px solid var(--p); outline-offset:3px; }
   .app-sidebar .nav-btn .icon, #es-sidebar nav .es-btn svg { display:none !important; }
   @media (max-width:640px) {
+    .app-topbar { background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; border-color:transparent !important; box-shadow:none !important; }
     #view-app, #view-app.active, #view-app[style*="display: flex"] { height:100dvh !important; min-height:0; }
     .app-main { min-height:0; }
     .app-topbar { height:60px !important; min-height:60px; padding:7px 10px; gap:8px; flex-wrap:nowrap !important; justify-content:flex-start; }
