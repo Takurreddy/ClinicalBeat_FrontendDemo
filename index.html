@@ -7836,7 +7836,9 @@ const EncounterStudio = (() => {
   .app-scroll-down:focus-visible { outline:3px solid var(--p); outline-offset:3px; }
   .app-sidebar .nav-btn .icon, #es-sidebar nav .es-btn svg { display:none !important; }
   @media (max-width:640px) {
-    .app-topbar { background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; border-color:transparent !important; box-shadow:none !important; }
+    .app-topbar { background:transparent !important; background-color:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; border-color:transparent !important; box-shadow:none !important; }
+    .topbar-right .ib, #app-language-select { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+    .topbar-right .ib:hover, #app-language-select:focus-visible { background:color-mix(in srgb,var(--sf) 30%,transparent) !important; }
     #view-app, #view-app.active, #view-app[style*="display: flex"] { height:100dvh !important; min-height:0; }
     .app-main { min-height:0; }
     .app-topbar { height:60px !important; min-height:60px; padding:7px 10px; gap:8px; flex-wrap:nowrap !important; justify-content:flex-start; }
@@ -7857,6 +7859,23 @@ const EncounterStudio = (() => {
     .app-scroll-content { min-height:0; padding:18px 16px calc(76px + env(safe-area-inset-bottom)); overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; }
     .app-scroll-content.chat-mode { padding:0 !important; }
     .app-page.active { min-width:0; width:100%; }
+    .app-scroll-content > .app-page.active { min-width:0; width:100%; max-width:100%; }
+    .app-scroll-content > .app-page.active > div { min-width:0; width:100%; max-width:100%; box-sizing:border-box; }
+    .app-scroll-content .app-page.active [style*="grid-template-columns:1fr 1fr"],
+    .app-scroll-content .app-page.active [style*="grid-template-columns: 1fr 1fr"],
+    .app-scroll-content .app-page.active [style*="grid-template-columns:1fr 1fr auto"],
+    .app-scroll-content .app-page.active [style*="grid-template-columns: 1fr 1fr auto"] { grid-template-columns:minmax(0,1fr) !important; }
+    .app-scroll-content .app-page.active :is(input,select,textarea) { min-width:0; max-width:100%; box-sizing:border-box; }
+    .app-scroll-content .app-page.active :is(h1,h2,h3,h4,p,button,label,small,strong,b,span,code) { min-width:0; overflow-wrap:anywhere; }
+    #page-medicines > div > div { min-width:0; padding:18px !important; }
+    #page-medicines > div > div:first-child > div:first-child { align-items:stretch !important; flex-direction:column; gap:12px; }
+    #page-medicines > div > div:first-child h3 { font-size:18px !important; overflow-wrap:anywhere; }
+    #page-medicines > div > div:first-child .bt { align-self:flex-start; max-width:100%; white-space:normal; }
+    #medicine-list-form { grid-template-columns:minmax(0,1fr) !important; }
+    #medicine-list-form button { grid-column:1 !important; white-space:normal; }
+    #medicine-list-result .portal-card { min-width:0; overflow-wrap:anywhere; }
+    #medicine-list-result .portal-actions { align-items:stretch; }
+    #medicine-list-result .portal-actions button { flex:1 1 auto; white-space:normal; }
     #page-cases > div > div:first-child { align-items:stretch !important; flex-direction:column; gap:12px !important; }
     #page-cases > div > div:first-child > div:first-child { min-width:0; }
     #page-cases > div > div:first-child > div:last-child { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:8px !important; }
