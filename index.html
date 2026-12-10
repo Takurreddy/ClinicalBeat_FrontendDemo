@@ -7838,13 +7838,14 @@ const EncounterStudio = (() => {
   @media (max-width:640px) {
     #view-app, #view-app.active, #view-app[style*="display: flex"] { height:100dvh !important; min-height:0; }
     .app-main { min-height:0; }
-    .app-topbar { height:60px; min-height:60px; padding:7px 10px; gap:8px; }
+    .app-topbar { height:60px !important; min-height:60px; padding:7px 10px; gap:8px; flex-wrap:nowrap !important; justify-content:flex-start; }
     .app-topbar > div:first-child { min-width:0; flex:1 1 auto; gap:9px !important; }
     .page-title-box { min-width:0; }
     .page-title-box h2 { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .page-title-box span { display:none; }
-    .topbar-right { min-width:0; gap:5px; }
+    .topbar-right { min-width:0; flex:0 0 auto; margin-left:auto; gap:5px; }
     .topbar-right .bt, #low-bandwidth-btn, #topbar-role-badge-container { display:none !important; }
+    #demo-mode-banner { display:none !important; }
     .topbar-right .ib { width:32px; height:32px; min-width:32px; padding:0; }
     #app-language-select { width:40px !important; min-width:40px; padding:3px !important; }
     #topbar-avatar { width:32px !important; height:32px !important; }
@@ -7854,6 +7855,13 @@ const EncounterStudio = (() => {
     .sidebar-nav { padding:12px 10px; gap:5px; overscroll-behavior:contain; }
     .app-scroll-content { min-height:0; padding:18px 16px calc(76px + env(safe-area-inset-bottom)); overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; }
     .app-scroll-content.chat-mode { padding:0 !important; }
+    .app-page.active { min-width:0; width:100%; }
+    #page-cases > div > div:first-child { align-items:stretch !important; flex-direction:column; gap:12px !important; }
+    #page-cases > div > div:first-child > div:first-child { min-width:0; }
+    #page-cases > div > div:first-child > div:last-child { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:8px !important; }
+    #page-cases > div > div:first-child > div:last-child .bt { min-width:0; padding-inline:8px; white-space:normal; line-height:1.25; }
+    #page-cases > div > div:nth-child(2) { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+    #page-cases #case-list, #page-cases #case-detail { width:100%; min-width:0; box-sizing:border-box; }
     .dash-welcome-card { padding:22px 20px; border-radius:18px; gap:14px; }
     .dash-welcome-card h2 { font-size:23px; }
     .dash-welcome-card p { font-size:14px; }
