@@ -3595,9 +3595,34 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
 
       </div>
+      <button class="app-scroll-down" id="app-scroll-down" type="button" aria-label="Scroll down to more content" title="Scroll down">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
     </main>
   </div>
 
+
+  <script>
+    (() => {
+      const button = document.getElementById('app-scroll-down');
+      const app = document.getElementById('view-app');
+      if (!button || !app) return;
+      const targetForPage = () => document.getElementById('page-consult')?.classList.contains('active')
+        ? document.getElementById('consult-chat-stream')
+        : app.querySelector('.app-scroll-content');
+      const update = () => {
+        const target = targetForPage();
+        const canScroll = target && target.scrollHeight > target.clientHeight + 24;
+        button.classList.toggle('visible', Boolean(canScroll && target.scrollTop + target.clientHeight < target.scrollHeight - 24));
+      };
+      button.addEventListener('click', () => targetForPage()?.scrollTo({ top: targetForPage().scrollHeight, behavior: 'smooth' }));
+      app.addEventListener('scroll', update, true);
+      app.addEventListener('click', event => { if (event.target.closest('.nav-btn, .sidebar-toggle-btn')) setTimeout(update, 100); });
+      window.addEventListener('resize', update);
+      new MutationObserver(update).observe(app, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      setTimeout(update, 300);
+    })();
+  </script>
 
   <!-- GLOBAL SEARCH / ASK AI -->
   <div class="modal-overlay" id="global-search-modal" onclick="if(event.target===this) closeGlobalSearch()" style="z-index:3200;">
@@ -7805,5 +7830,60 @@ const EncounterStudio = (() => {
 })();
 </script>
 
+<style id="vercel-demo-mobile-refinements">
+  .app-scroll-down { position:absolute; z-index:40; right:22px; bottom:20px; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--border2, var(--l)); border-radius:50%; color:var(--p); background:var(--sf); box-shadow:0 8px 24px rgba(16,45,76,.18); opacity:0; pointer-events:none; transform:translateY(6px); transition:opacity .18s ease,transform .18s ease; }
+  .app-scroll-down.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+  .app-scroll-down:focus-visible { outline:3px solid var(--p); outline-offset:3px; }
+  .app-sidebar .nav-btn .icon, #es-sidebar nav .es-btn svg { display:none !important; }
+  @media (max-width:640px) {
+    #view-app, #view-app.active, #view-app[style*="display: flex"] { height:100dvh !important; min-height:0; }
+    .app-main { min-height:0; }
+    .app-topbar { height:60px; min-height:60px; padding:7px 10px; gap:8px; }
+    .app-topbar > div:first-child { min-width:0; flex:1 1 auto; gap:9px !important; }
+    .page-title-box { min-width:0; }
+    .page-title-box h2 { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .page-title-box span { display:none; }
+    .topbar-right { min-width:0; gap:5px; }
+    .topbar-right .bt, #low-bandwidth-btn, #topbar-role-badge-container { display:none !important; }
+    .topbar-right .ib { width:32px; height:32px; min-width:32px; padding:0; }
+    #app-language-select { width:40px !important; min-width:40px; padding:3px !important; }
+    #topbar-avatar { width:32px !important; height:32px !important; }
+    .nav-btn .icon { display:none !important; }
+    .nav-btn { min-height:42px; padding:10px 12px; font-size:14px; }
+    .sidebar-header { padding:15px 14px 12px; }
+    .sidebar-nav { padding:12px 10px; gap:5px; overscroll-behavior:contain; }
+    .app-scroll-content { min-height:0; padding:18px 16px calc(76px + env(safe-area-inset-bottom)); overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; }
+    .app-scroll-content.chat-mode { padding:0 !important; }
+    .dash-welcome-card { padding:22px 20px; border-radius:18px; gap:14px; }
+    .dash-welcome-card h2 { font-size:23px; }
+    .dash-welcome-card p { font-size:14px; }
+    .dash-metrics-grid, .dash-actions-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .metric-card, .action-card { min-width:0; padding:17px; }
+    .consult-container { min-height:0; }
+    .consult-header { padding:10px 12px; gap:10px; align-items:stretch; flex-direction:column; }
+    .consult-header > div { min-width:0; }
+    .consult-header > div:first-child { gap:8px !important; }
+    #consult-status-badge { flex:0 0 auto; }
+    #consult-session-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .consult-header > div:last-child { justify-content:flex-end; }
+    .consult-header .bt { min-height:34px !important; padding:0 10px !important; font-size:12px !important; }
+    .consult-chat-stream { min-height:0; padding:14px 12px 20px; gap:14px; }
+    .chat-bubble { max-width:100%; padding:14px; font-size:14px; border-radius:16px; }
+    .followup-chip { padding:7px 11px; font-size:12px; }
+    .consult-composer-wrap { padding:8px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .site-guide-fab { right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); padding:9px 13px; }
+    .site-guide-fab-icon { display:none; }
+    .app-scroll-down { right:14px; bottom:76px; width:42px; height:42px; }
+    .app-scroll-content.chat-mode ~ .app-scroll-down { bottom:80px; }
+  }
+  @media (max-width:380px) {
+    .app-topbar { padding-inline:7px; gap:5px; }
+    .app-topbar > div:first-child { gap:6px !important; }
+    .topbar-right { gap:3px; }
+    .topbar-right .ib { width:29px; min-width:29px; height:29px; }
+    #app-language-select { width:36px !important; min-width:36px; font-size:10px !important; }
+    #topbar-avatar { width:29px !important; height:29px !important; }
+  }
+</style>
 </body>
 </html>
