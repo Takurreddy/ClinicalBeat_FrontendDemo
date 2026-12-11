@@ -4020,6 +4020,8 @@ body:has(#encounter-studio[open]){overflow:hidden}
         topbarRoleBadge.textContent = roleLabels[role] || 'Workspace';
         topbarRoleBadge.className = 'role-locked-badge badge-' + role;
       }
+      const profileRoleBadge = $('#profile-role-badge');
+      if (profileRoleBadge) profileRoleBadge.textContent = (role || 'user').toUpperCase();
 
       if (role === 'doctor') {
         if (roleBadge) {
@@ -7911,6 +7913,97 @@ const EncounterStudio = (() => {
     .topbar-right .ib { width:29px; min-width:29px; height:29px; }
     #app-language-select { width:36px !important; min-width:36px; font-size:10px !important; }
     #topbar-avatar { width:29px !important; height:29px !important; }
+  }
+</style>
+
+<style id="responsive-overhaul">
+  /* ===== Responsive overhaul: phones, tablets, laptops ===== */
+  html,body{max-width:100%}
+  img,svg,video,canvas{max-width:100%}
+  /* never split single words inside buttons/badges */
+  .app-scroll-content .app-page.active :is(button,.bt,.ib,.ok,.chip,.followup-chip,.role-locked-badge){overflow-wrap:normal !important;word-break:normal !important}
+  #profile-role-badge{white-space:nowrap}
+
+  /* ---- Tablet & small laptop: 641px – 1024px ---- */
+  @media (min-width:641px) and (max-width:1024px){
+    .app-scroll-content{padding-inline:22px}
+    .app-topbar{padding-inline:16px;height:64px !important;min-height:64px;gap:12px;flex-wrap:nowrap !important}
+    .page-title-box{min-width:0}
+    .page-title-box h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .page-title-box span{display:none}
+    .topbar-right .bt,#low-bandwidth-btn,#topbar-role-badge-container{display:none !important}
+    .app-topbar > div:first-child{min-width:0;flex:1 1 auto}
+    .topbar-right{flex:0 0 auto;gap:8px}
+    .app-scroll-content .app-page.active div:is([style*="display:flex"],[style*="display: flex"]):has(> :is(input,select):not([type=checkbox]):not([type=radio])):has(> button){flex-wrap:wrap !important}
+    .app-scroll-content .app-page.active div:is([style*="display:flex"],[style*="display: flex"]) > :is(input,select).form-input{min-width:200px}
+  }
+
+  @media (min-width:1025px) and (max-width:1180px){
+    .page-title-box{min-width:0}
+    .page-title-box h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .app-topbar > div:first-child{min-width:0;flex:1 1 auto}
+    .topbar-right{flex:0 0 auto;gap:8px}
+    #topbar-role-badge-container,#low-bandwidth-btn{display:none !important}
+  }
+
+  /* ---- Phones: up to 640px ---- */
+  @media (max-width:640px){
+    .app-scroll-content{padding:16px 14px calc(84px + env(safe-area-inset-bottom)) !important}
+    .app-scroll-content.chat-mode{padding:0 !important}
+
+    /* top bar: keep the title readable, compact the controls */
+    .page-title-box h2{font-size:14.5px}
+    .topbar-right{gap:2px}
+    .topbar-right .ib{width:30px !important;min-width:30px !important;height:30px !important;font-size:15px}
+    #app-language-select{width:42px !important;min-width:42px !important;padding:0 !important;text-align:center;text-align-last:center;font-size:12px !important;font-weight:700;-webkit-appearance:none;appearance:none;background-image:none !important}
+    #topbar-avatar{width:30px !important;height:30px !important}
+
+    /* input + button rows wrap instead of clipping */
+    .app-scroll-content .app-page.active div:is([style*="display:flex"],[style*="display: flex"]):has(> :is(input,select):not([type=checkbox]):not([type=radio])):has(> button){flex-wrap:wrap !important;gap:8px !important}
+    .app-scroll-content .app-page.active div:is([style*="display:flex"],[style*="display: flex"]):has(> :is(input,select):not([type=checkbox]):not([type=radio])):has(> button) > :is(input,select){flex:1 1 100% !important;min-width:0 !important;width:100% !important}
+    .app-scroll-content .app-page.active div:is([style*="display:flex"],[style*="display: flex"]):has(> :is(input,select):not([type=checkbox]):not([type=radio])):has(> button) > button{flex:1 1 auto !important;white-space:nowrap}
+    /* 16px stops iOS from zooming into fields */
+    .app-scroll-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea),.consult-composer-wrap textarea{font-size:16px !important}
+
+    /* roomier cards become compact cards */
+    .app-scroll-content .app-page.active div[style*="padding:32px"]{padding:20px !important}
+    .app-scroll-content .app-page.active div[style*="padding:28px"]{padding:20px !important}
+    .app-scroll-content .app-page.active div[style*="padding:24px"]{padding:18px !important}
+    .app-scroll-content .app-page.active [style*="font-size:36px"]{flex:none !important;font-size:28px !important}
+    .app-scroll-content .app-page.active h3{overflow-wrap:break-word}
+    .app-scroll-content .app-page.active table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .app-scroll-content .app-page.active pre{max-width:100%;overflow-x:auto}
+
+    /* inline icon-buttons that carry a word (e.g. Delete) must grow, not overflow their outline */
+    .app-scroll-content .app-page.active .ib{width:auto !important;min-width:36px;padding:0 12px !important;white-space:nowrap;border-radius:999px}
+
+    /* chat composer: text on top, tools underneath */
+    .chat-capsule-input{flex-wrap:wrap !important;border-radius:22px !important;padding:8px 10px !important;gap:4px 8px !important;align-items:center}
+    .chat-capsule-input textarea{order:1;flex:1 1 100% !important;min-width:0 !important;width:100% !important;padding:6px 4px 2px !important;max-height:140px}
+    .chat-capsule-input .capsule-btn-plus{order:2;flex:none}
+    .chat-capsule-input .capsule-actions{order:3;margin-left:auto;flex:none}
+    .consult-composer-wrap > :not(form){font-size:11px;text-align:center;padding-inline:6px}
+
+    /* floating guide button: small round icon so it never covers content */
+    .site-guide-fab{width:44px !important;height:44px !important;min-width:44px;padding:0 !important;border-radius:50% !important;justify-content:center;gap:0}
+    .site-guide-fab .site-guide-fab-text,.site-guide-fab .site-guide-fab-pulse{display:none !important}
+    .site-guide-fab .site-guide-fab-icon{display:inline !important;font-size:19px}
+    body:has(.app-scroll-content.chat-mode) .site-guide-fab{bottom:calc(138px + env(safe-area-inset-bottom)) !important}
+    .site-guide-drawer{max-height:70dvh}
+  }
+  @media (max-width:360px){
+    .page-title-box h2{font-size:13.5px}
+    #app-language-select{width:38px !important;min-width:38px !important}
+    .topbar-right .ib{width:28px !important;min-width:28px !important;height:28px !important}
+  }
+
+  /* ---- Large screens: keep line lengths and cards under control ---- */
+  @media (min-width:1600px){
+    .app-scroll-content{padding-inline:max(40px,4vw)}
+  }
+  @media (max-height:640px) and (min-width:641px){
+    .app-topbar{min-height:54px}
+    .dash-welcome-card{padding-block:22px}
   }
 </style>
 </body>
