@@ -26,3 +26,11 @@ or patient information. Backend-dependent actions are read-only/unavailable.
 When authentication is ready, configure it separately using Vercel environment
 variables and a trusted backend/serverless integration. Do not put service-role
 keys or real credentials in this static folder.
+
+## Sitemap coverage
+
+The demo follows the ClinicalBeat site map: public site and sign-up, student,
+doctor and patient flows, shared knowledge core, and account/trust/admin.
+Role workspaces include Virtual Patients & Practice (student), Command Centre
+& My Practice (doctor), Find a Doctor & Health Library (patient), and Trust,
+Account & Admin (all roles). New sections use illustrative demo data only.

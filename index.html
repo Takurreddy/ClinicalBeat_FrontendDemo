@@ -3337,6 +3337,78 @@ body:has(#encounter-studio[open]){overflow:hidden}
               </div>
             </div>
           
+        <div class="app-page" id="page-student-tools">
+          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
+            <h3 style="font-size:20px;font-weight:800;">🎓 Virtual Patients, Practice & Readiness</h3>
+            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap student flow: virtual patients, case library, practice, readiness, research corner and community. Demo data only.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Virtual patients</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Browse by disease or topic, then start the simulator (7 languages) with the AI tutor.<br><br><button class="bt sm" onclick="switchAppPage('page-directory')">Browse cases</button> <button class="bt sm o" onclick="switchAppPage('page-consult')">Start simulator</button><p style="margin-top:10px;">After a case you get a <b>debrief and score</b>: reasoning steps, missed red flags and citations.</p></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Case library</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Cases grouped <b>by disease</b> and <b>by topic</b> (cardiology, respiratory, endocrine…).<br><br><button class="bt sm o" onclick="switchAppPage('page-directory')">Open case library</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>AI tutor</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Chat with citations, latest studies in line, and <b>explain at my level</b> (simple → exam → clinical).<br><br><button class="bt sm o" onclick="switchAppPage('page-consult')">Ask the AI tutor</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Practice — MCQ</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;"><span id="sm-mcq-q">Which score estimates stroke risk in atrial fibrillation?</span><br><br><button class="bt sm o" onclick="smMcq(this,false)">CURB-65</button> <button class="bt sm o" onclick="smMcq(this,true)">CHA₂DS₂-VASc</button> <button class="bt sm o" onclick="smMcq(this,false)">qSOFA</button><p id="sm-mcq-out" style="margin-top:10px;"></p></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Practice — notes, spaced revision, mock exams</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Notes are saved per topic. Spaced revision resurfaces weak cards; mock exams run timed with a debrief.<br><br><button class="bt sm o" onclick="smFlash(this)">Show revision card</button> <button class="bt sm o" onclick="switchAppPage('page-assessment')">Mock exam</button><p id="sm-flash-out" style="margin-top:10px;"></p></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Readiness & skill map</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Exam readiness <b>72%</b> · Clinical readiness <b>64%</b><br>Skill map: History taking ●●●○ · Examination ●●○○ · Reasoning ●●●○ · Communication ●●●●</div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Research corner</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Latest developments and AI-flagged future research gaps, with citations.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Open research corner</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Community</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Study groups, plus your logbook and portfolio of completed cases.<br><br><button class="bt sm o" onclick="switchAppPage('page-community')">Study groups</button> <button class="bt sm o" onclick="toast('Logbook: 12 demo cases completed.')">Logbook & portfolio</button></div></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="app-page" id="page-doctor-tools">
+          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
+            <h3 style="font-size:20px;font-weight:800;">🩺 Command Centre & My Practice</h3>
+            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap doctor flow: command centre, case workspace shortcuts, patient link, research radar and my practice. Demo data only.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Command centre</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Today: <b>3 cases</b> awaiting review · <b>2 appointments</b> · 1 report uploaded.<br><br><button class="bt sm" onclick="switchAppPage('page-cases')">Case list & new case</button> <button class="bt sm o" onclick="switchAppPage('page-appointments')">Appointments</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Case workspace</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Overview and timeline, symptoms to differentials (AI), report upload and analysis (AI), treatment options (AI), evidence rail, inline calculators, progress notes, export and share.<br><br><button class="bt sm o" onclick="switchAppPage('page-cases')">Open case workspace</button> <button class="bt sm o" onclick="switchAppPage('page-calculators')">Inline calculators</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Patient link</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Share a secure link so the patient can add symptoms, reports and medicines to the case.<br><br><button class="bt sm o" onclick="toast('Demo patient link copied (illustrative only).')">Copy patient link</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Scales, calculators & drugs</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Scales and calculators by specialty, drug directory and interaction checker.<br><br><button class="bt sm o" onclick="switchAppPage('page-calculators')">Scales & calculators</button> <button class="bt sm o" onclick="switchAppPage('page-drugs')">Drug directory & interactions</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Research radar (AI)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">New studies matched to your cases and specialty, with save and alerts.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Open research radar</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>My practice</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Templates, peer discussion and CME log.<br><br><button class="bt sm o" onclick="openClinicalToolsModal('templates')">Templates</button> <button class="bt sm o" onclick="switchAppPage('page-community')">Peer discussion</button> <button class="bt sm o" onclick="openClinicalToolsModal('cme')">CME log</button></div></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="app-page" id="page-patient-tools">
+          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
+            <h3 style="font-size:20px;font-weight:800;">🏥 Find a Doctor, Health Library & Emergency Help</h3>
+            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap patient flow: AI health assistant, find a doctor, medicines, my health, Care Link, health library and emergency help. Demo data only.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>AI health assistant (AI)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Describe symptoms to get a triage result. Red-flag symptoms trigger escalation guidance, never a diagnosis.<br><br><button class="bt sm" onclick="switchAppPage('page-consult')">Start AI health assistant</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Find a doctor</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;"><input id="sm-doc-q" class="form-input" placeholder="Search specialty or name" oninput="smDoctors()"><div id="sm-doc-list" style="margin-top:12px;"></div></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Medicines</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">A to Z drug information, interaction checker and your medicine list.<br><br><button class="bt sm o" onclick="switchAppPage('page-drugs')">A–Z & interaction checker</button> <button class="bt sm o" onclick="switchAppPage('page-medicines')">My medicine list</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>My health</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Report explainer (AI) and symptom diary.<br><br><button class="bt sm o" onclick="switchAppPage('page-reports')">Report explainer</button> <button class="bt sm o" onclick="switchAppPage('page-diary')">Symptom diary</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Care Link</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Share selected updates with family or a caregiver, with your consent.<br><br><button class="bt sm o" onclick="switchAppPage('page-care-link')">Open Care Link</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Health library</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Plain-language condition pages, drug pages, free calculators and evidence digest.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Evidence digest</button> <button class="bt sm o" onclick="switchAppPage('page-calculators')">Free calculators</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>🚨 Emergency help</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;"><b>Chest pain, severe breathlessness, stroke signs, heavy bleeding or suicidal thoughts: call your local emergency number now.</b> Do not wait for an AI reply.<br><br><button class="bt sm o" onclick="switchAppPage('page-places')">Find nearby care</button></div></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="app-page" id="page-trust">
+          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
+            <h3 style="font-size:20px;font-weight:800;">🛡️ Product Tours, Trust Centre, Account & Admin</h3>
+            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap public, account, trust and admin sections. Demo previews only; no real account or patient data.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Product tours</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Guided tours for <b>students, doctors, patients and institutions</b>.<br><br><button class="bt sm o" onclick="toast('Student tour: Learn home → Virtual patients → Practice → Readiness.')">Students</button> <button class="bt sm o" onclick="toast('Doctor tour: Command centre → Case workspace → Research radar.')">Doctors</button> <button class="bt sm o" onclick="toast('Patient tour: AI assistant → Find a doctor → My health.')">Patients</button> <button class="bt sm o" onclick="toast('Institution tour: Cohorts → Assignments → Readiness reports.')">Institutions</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Open knowledge library</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Drug pages, condition pages, free calculators and evidence digest — no sign-up needed.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Evidence digest</button> <button class="bt sm o" onclick="switchAppPage('page-pricing')">Pricing</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Trust centre</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">How our AI works, evidence policy, review board, safety and limits.<br><br><button class="bt sm o" onclick="switchAppPage('page-legal')">Open trust centre</button> <button class="bt sm o" onclick="switchAppPage('page-about')">About, contact, legal</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Sign-up gateway</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Choose role, choose language, verification and consent before any health data is stored.<br><br><button class="bt sm o" onclick="switchAppPage('page-profile')">Profile & role</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Account</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Profile and role, plan and billing, notifications, export or delete data.<br><br><button class="bt sm o" onclick="switchAppPage('page-profile')">Account settings</button> <button class="bt sm o" onclick="switchAppPage('page-pricing')">Plan & billing</button> <button class="bt sm o" onclick="toast('Demo: data export/delete would need account verification.')">Export or delete data</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Privacy and consent</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Consent is per purpose and can be withdrawn; sharing (Care Link, patient link) is opt-in only.<br><br><button class="bt sm o" onclick="switchAppPage('page-legal')">Privacy & consent</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>AI transparency</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Every AI answer shows citations, confidence and limits, with a report-an-error route.<br><br><button class="bt sm o" onclick="switchAppPage('page-legal')">AI transparency</button> <button class="bt sm o" onclick="toast('Demo: error report noted for the review queue.')">Report an error</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Shared knowledge core</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Global search and Ask AI, drug directory (class browser, drug page, brand finder, compare drugs), interaction checker (multi-drug, severity and mechanism, food/herb alerts), scales and calculators (by specialty, formula and interpretation, learning or clinical mode), evidence hub and research radar.<br><br><button class="bt sm o" onclick="switchAppPage('page-drugs')">Drug directory</button> <button class="bt sm o" onclick="switchAppPage('page-calculators')">Scales & calculators</button> <button class="bt sm o" onclick="switchAppPage('page-evidence')">Evidence hub</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Language & accessibility</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">7 languages with right-to-left support and a low-bandwidth mode. Use the language selector in the top bar.</div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Admin console (demo preview)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Content manager, review queue, verification queue and privacy-safe analytics.<br><br><button class="bt sm o" onclick="toast('Demo preview: 2 items in review queue, 1 in verification queue.')">View queues</button></div></div>
+              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Institution console (demo preview)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Cohorts and faculty view, assignments and readiness reports.<br><br><button class="bt sm o" onclick="toast('Demo preview: cohort readiness 68%, 3 assignments open.')">Cohorts & readiness</button></div></div>
+            </div>
+
+          </div>
+        </div>
+
         <!-- ──────────────── PAGE 13: ABOUT US & CLINICAL METHODOLOGY ──────────────── -->
         <div class="app-page" id="page-about">
           <div style="max-width:960px; margin:0 auto; padding-bottom:40px;">
@@ -3818,23 +3890,27 @@ body:has(#encounter-studio[open]){overflow:hidden}
       patient: [
         'page-home', 'page-consult', 'page-drugs', 'page-places', 'page-appointments',
         'page-reports', 'page-diary', 'page-care-link', 'page-medicines', 'page-evidence',
+        'page-calculators', 'page-patient-tools', 'page-trust',
         'page-profile', 'page-about', 'page-legal', 'page-pricing', 'page-community'
       ],
       doctor: [
         'page-home', 'page-consult', 'page-drugs', 'page-places', 'page-appointments',
         'page-reports', 'page-npi', 'page-calculators', 'page-cases', 'page-evidence',
+        'page-doctor-tools', 'page-trust',
         'page-profile', 'page-about', 'page-legal', 'page-pricing', 'page-community'
       ],
       student: [
         'page-home', 'page-consult', 'page-drugs', 'page-places', 'page-appointments',
         'page-directory', 'page-assessment', 'page-calculators', 'page-evidence',
+        'page-student-tools', 'page-trust',
         'page-profile', 'page-about', 'page-legal', 'page-pricing', 'page-community'
       ],
       admin: [
         'page-home', 'page-consult', 'page-drugs', 'page-places', 'page-appointments',
         'page-reports', 'page-diary', 'page-care-link', 'page-medicines', 'page-npi',
         'page-calculators', 'page-cases', 'page-directory', 'page-assessment', 'page-evidence',
-        'page-admin', 'page-profile', 'page-about', 'page-legal', 'page-pricing', 'page-community'
+        'page-admin', 'page-student-tools', 'page-doctor-tools', 'page-patient-tools', 'page-trust',
+        'page-profile', 'page-about', 'page-legal', 'page-pricing', 'page-community'
       ]
     };
 
@@ -4043,6 +4119,8 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <button class="nav-btn" onclick="switchAppPage('page-calculators')" id="nav-btn-calculators"><span class="icon">🧮</span> Clinical Calculators</button>
           <button class="nav-btn" onclick="switchAppPage('page-appointments')" id="nav-btn-appointments"><span class="icon">📅</span> Patient Appointments</button>
           <button class="nav-btn" onclick="switchAppPage('page-evidence')" id="nav-btn-evidence"><span class="icon">📚</span> Evidence & Research Hub</button>
+          <button class="nav-btn" onclick="switchAppPage('page-doctor-tools')" id="nav-btn-doctor-tools"><span class="icon">🧭</span> Command Centre & My Practice</button>
+          <button class="nav-btn" onclick="switchAppPage('page-trust')" id="nav-btn-trust"><span class="icon">🛡️</span> Trust, Account & Admin</button>
           <div class="sidebar-section-title">PRACTICE & TOOLS</div>
           <button class="nav-btn" onclick="openClinicalToolsModal('notes')"><span class="icon">📝</span> Progress Notes (SOAP)</button>
           <button class="nav-btn" onclick="openClinicalToolsModal('templates')"><span class="icon">📄</span> Clinical Templates</button>
@@ -4069,6 +4147,9 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <button class="nav-btn" onclick="switchAppPage('page-calculators')" id="nav-btn-calculators"><span class="icon">🧮</span> Clinical Calculators</button>
           <button class="nav-btn" onclick="switchAppPage('page-assessment')" id="nav-btn-assessment"><span class="icon">🧠</span> Assessment (Held for KB)</button>
           <button class="nav-btn" onclick="switchAppPage('page-evidence')" id="nav-btn-evidence"><span class="icon">📚</span> PubMed Research Hub</button>
+          <button class="nav-btn" onclick="switchAppPage('page-student-tools')" id="nav-btn-student-tools"><span class="icon">🎓</span> Virtual Patients & Practice</button>
+          <button class="nav-btn" onclick="switchAppPage('page-community')" id="nav-btn-community"><span class="icon">👥</span> Community & Study Groups</button>
+          <button class="nav-btn" onclick="switchAppPage('page-trust')" id="nav-btn-trust"><span class="icon">🛡️</span> Trust, Account & Admin</button>
           
           <div class="sidebar-section-title">ACCOUNT</div>
           <button class="nav-btn" onclick="switchAppPage('page-profile')" id="nav-btn-profile"><span class="icon">👤</span> Student Profile</button>
@@ -4096,6 +4177,9 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <button class="nav-btn" onclick="switchAppPage('page-places')" id="nav-btn-places"><span class="icon">🏥</span> Find Clinics & Care</button>
           <button class="nav-btn" onclick="switchAppPage('page-appointments')" id="nav-btn-appointments"><span class="icon">📅</span> My Appointments</button>
           <button class="nav-btn" onclick="switchAppPage('page-reports')" id="nav-btn-reports"><span class="icon">📁</span> Lab Report Explainer</button>
+          <button class="nav-btn" onclick="switchAppPage('page-patient-tools')" id="nav-btn-patient-tools"><span class="icon">🏥</span> Find a Doctor & Health Library</button>
+          <button class="nav-btn" onclick="switchAppPage('page-drugs')" id="nav-btn-drugs"><span class="icon">💊</span> Medicines A–Z & Interactions</button>
+          <button class="nav-btn" onclick="switchAppPage('page-trust')" id="nav-btn-trust"><span class="icon">🛡️</span> Trust, Account & Admin</button>
           
           <div class="sidebar-section-title">ACCOUNT & SUPPORT</div>
           <button class="nav-btn" onclick="switchAppPage('page-profile')" id="nav-btn-profile"><span class="icon">👤</span> Profile</button>
@@ -4511,6 +4595,10 @@ body:has(#encounter-studio[open]){overflow:hidden}
         ,'page-cases': ['Doctor Case Workspace', 'Case list, timeline, differential, notes and patient link']
         ,'page-admin': ['Trust and Administration', 'Content, review, verification and privacy-safe analytics']
         ,'page-community': ['Community Discussion', 'Moderated educational community topics']
+        ,'page-student-tools': ['Virtual Patients, Practice & Readiness', 'Case library, MCQs, spaced revision, mock exams, skill map']
+        ,'page-doctor-tools': ['Command Centre & My Practice', 'Cases, patient link, research radar, templates, CME']
+        ,'page-patient-tools': ['Find a Doctor & Health Library', 'Triage, booking, medicines, emergency help']
+        ,'page-trust': ['Trust Centre, Account & Admin', 'Product tours, privacy, AI transparency, institution console']
       };
 
       const meta = titles[pageId] || ['ClinicalBeat Workspace', 'Clinical Intelligence'];
@@ -8006,5 +8094,31 @@ const EncounterStudio = (() => {
     .dash-welcome-card{padding-block:22px}
   }
 </style>
+<script>
+  /* Sitemap demo helpers (illustrative data only) */
+  function smMcq(btn, correct) {
+    document.getElementById('sm-mcq-out').textContent = correct
+      ? 'Correct — CHA₂DS₂-VASc estimates stroke risk in atrial fibrillation. Debrief: see the calculators page.'
+      : 'Not quite — try again, or open the calculators page for the debrief.';
+  }
+  function smFlash() {
+    document.getElementById('sm-flash-out').textContent =
+      'Revision card: CURB-65 = Confusion, Urea, Respiratory rate, BP, age ≥65. Next review in 3 days (spaced revision).';
+  }
+  var SM_DOCTORS = [
+    {name:'Dr. Demo Rao', spec:'Cardiology', rating:'4.8', near:'2 km'},
+    {name:'Dr. Demo Iyer', spec:'General Medicine', rating:'4.7', near:'3 km'},
+    {name:'Dr. Demo Khan', spec:'Paediatrics', rating:'4.9', near:'5 km'}
+  ];
+  function smDoctors() {
+    var q = (document.getElementById('sm-doc-q').value || '').toLowerCase();
+    var list = SM_DOCTORS.filter(function(d){ return (d.name+' '+d.spec).toLowerCase().includes(q); });
+    document.getElementById('sm-doc-list').innerHTML = list.length ? list.map(function(d){
+      return '<p style="margin:8px 0;"><b>'+d.name+'</b> · '+d.spec+' · ★ '+d.rating+' · '+d.near+
+        ' <button class="bt sm o" onclick="switchAppPage(\'page-appointments\')">Book appointment</button></p>';
+    }).join('') : '<p>No demo doctors match. Try “cardio”.</p>';
+  }
+  document.addEventListener('DOMContentLoaded', function(){ if (document.getElementById('sm-doc-list')) smDoctors(); });
+</script>
 </body>
 </html>
