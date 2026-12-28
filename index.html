@@ -1230,8 +1230,8 @@
       .pn { padding: 24px; }
     }
 
-    /* ── COMPACT SMARTPHONE OVERLAY (< 640px) ── */
-    @media(max-width:640px){
+    /* ── COMPACT DRAWER ── */
+    @media(max-width:959px){
       .sidebar-backdrop {
         display: block !important;
         position: fixed !important;
@@ -2231,6 +2231,10 @@ body:has(#encounter-studio[open]){overflow:hidden}
   @media(prefers-reduced-motion:reduce) { .demo-profile-card { transition:none; } .demo-profile-card:hover { transform:none; } }
 </style>
 
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="glass.css">
+  <script src="demo-store.js"></script>
+  <script src="workspace-menu.js"></script>
 </head>
 <body>
   <div id="bar"></div>
@@ -2313,7 +2317,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       </div>
 
       <!-- Navigation Links Container (STRICTLY POPULATED BY USER ROLE ONLY) -->
-      <div class="sidebar-nav" id="sidebar-nav-container">
+      <div class="sidebar-nav" id="sidebar-nav-container" role="navigation" aria-label="Workspace">
         <!-- Injected via JavaScript based strictly on currentUser.role -->
       </div>
 
@@ -2329,10 +2333,11 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
     <!-- Main Content Area -->
     <main class="app-main">
+      <div class="cb-wall" aria-hidden="true"></div>
       <!-- Topbar Header with ChatGPT-Style Sidebar Toggle -->
       <header class="app-topbar">
         <div style="display:flex; align-items:center; gap:14px;">
-          <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" onclick="toggleAppSidebar()" title="Toggle Sidebar (Ctrl+B)" aria-label="Toggle Sidebar">
+          <button class="sidebar-toggle-btn" aria-controls="app-sidebar" aria-expanded="false" id="sidebar-toggle-btn" onclick="toggleAppSidebar()" title="Toggle Sidebar (Ctrl+B)" aria-label="Toggle Sidebar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <line x1="9" y1="3" x2="9" y2="21"></line>
@@ -2349,20 +2354,20 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <div id="topbar-role-badge-container">
             <span class="role-locked-badge badge-patient" id="topbar-locked-badge">👤 Patient</span>
           </div>
-          <button class="bt sm o" onclick="startProductTour()" style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; display:inline-flex; align-items:center; gap:5px; margin-right:4px;">✨ Tour</button>
+          <button class="bt sm o" onclick="startProductTour()" style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; display:inline-flex; align-items:center; gap:5px; margin-right:4px;">Tour</button>
           <button class="ib" onclick="toggleTheme()" title="Toggle Dark Mode">◐</button>
-          <button class="ib" onclick="openGlobalSearch()" title="Search" aria-label="Search">⌕</button>
+          <button class="ib" onclick="openGlobalSearch()" title="Search (Ctrl or Command + K)" aria-label="Search" aria-keyshortcuts="Control+k Meta+k">⌕</button>
           <button class="ib" id="low-bandwidth-btn" onclick="toggleLowBandwidth()" title="Toggle low-bandwidth mode" aria-label="Toggle low-bandwidth mode">LB</button>
-          <select id="app-language-select" class="form-input" data-no-translate aria-label="Website language"
-            onchange="changeInterfaceLanguage(this.value)"
+          <select id="app-language-select" class="form-input" data-no-translate aria-label="Dialogue language"
+            onchange="DemoTools.selectLanguage(this.selectedIndex)"
             style="width:auto; min-height:34px; padding:4px 6px; font-size:11px;">
-            <option value="en">EN</option>
-            <option value="hi">हि</option>
-            <option value="te">తె</option>
-            <option value="es">ES</option>
-            <option value="ru">RU</option>
-            <option value="ky">KY</option>
-            <option value="ar">ع</option>
+            <option value="en" data-english="English">English</option>
+            <option value="hi" data-english="Hindi">हिन्दी</option>
+            <option value="te" data-english="Telugu">తెలుగు</option>
+            <option value="es" data-english="Spanish">Español</option>
+            <option value="ru" data-english="Russian">Русский</option>
+            <option value="ky" data-english="Kyrgyz">Кыргызча</option>
+            <option value="ar" data-english="Arabic">العربية</option>
           </select>
           <div class="user-avatar-circle" id="topbar-avatar" onclick="switchAppPage('page-profile')" style="width:36px; height:36px; cursor:pointer;" title="View Profile">T</div>
         </div>
@@ -2374,11 +2379,11 @@ body:has(#encounter-studio[open]){overflow:hidden}
         <!-- ──────────────── PAGE 1: HOME DASHBOARD ──────────────── -->
         <div class="app-page active" id="page-home">
           <section class="dashboard-intro">
+            <div class="cb-trace" aria-hidden="true"></div>
             <div class="dashboard-intro-copy">
-              <div class="dashboard-eyebrow">YOUR WORKSPACE <span>DEMO PREVIEW</span></div>
+              <div class="dashboard-eyebrow"><span id="home-role-label">Workspace</span> SAMPLE DATA</div>
               <h2 id="home-welcome-text">Welcome back, Takur</h2>
               <p id="home-role-desc">Your clinical health workspace is active. Start an AI consultation, review medicine safety, or locate nearby accredited care facilities.</p>
-              <div class="dashboard-status-row"><span class="dashboard-status-dot" aria-hidden="true"></span><span id="home-role-label">Patient workspace</span><span aria-hidden="true">·</span><span>Synthetic sample data</span></div>
             </div>
             <button class="dashboard-primary-action" type="button" onclick="openDashboardPrimaryAction()">
               <span>YOUR NEXT STEP</span>
@@ -2396,6 +2401,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
           </div>
           <div class="dash-actions-grid" id="home-actions-container"></div>
 
+          <div id="cb-recent" hidden></div>
           <section class="dashboard-quick-panel">
             <h3>Try the consultation workspace</h3>
             <p>Explore the interface with a general question. This preview is not a medical service.</p>
@@ -2436,22 +2442,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
             <!-- Chat Stream -->
             <div class="consult-chat-stream" id="consult-chat-stream">
-              <div class="chat-bubble bubble-ai" id="consult-welcome-bubble">
-                <b>Welcome to ClinicalBeat Assistant.</b>
-                <p style="margin-top:6px; color:var(--ink2);">
-                  Describe your symptoms, medications, or clinical questions. I will assess your presentation, highlight differential possibilities, and classify triage urgency.
-                </p>
-                <div class="followup-chips">
-                  <span class="followup-chip" onclick="sendPromptChip('I have had a high fever and productive cough for 3 days')">High fever & productive cough</span>
-                  <span class="followup-chip" onclick="sendPromptChip('Can I take Ibuprofen while on Lisinopril?')">Drug interaction question</span>
-                  <span class="followup-chip" onclick="sendPromptChip('Sudden sharp chest pain radiating to jaw')">Severe chest pain (Red-flag check)</span>
-                </div>
-                <div class="evidence-tagline">
-                  <span>🔒 HIPAA / Encrypted</span>
-                  <span>📚 Evidence Practice Guidelines</span>
-                  <span>⚠️ Emergency Notice</span>
-                </div>
-              </div>
+              <div class="chat-bubble bubble-ai" id="consult-welcome-bubble">Use fictional cases only.</div>
             </div>
 
             <!-- ChatGPT-Style Floating Capsule Composer (matching Image 2) -->
@@ -2471,7 +2462,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
                 <!-- Right Action Group -->
                 <div class="capsule-actions">
-                  <select id="consult-language-select" class="form-input" aria-label="AI consultation language" onchange="changeConsultLanguage(this.value)" style="width:auto; min-height:36px; padding:6px 8px; font-size:12px;">
+                  <select id="consult-language-select" class="form-input" aria-label="Consultation input language" style="width:auto; min-height:36px; padding:6px 8px; font-size:12px;">
                     <option value="auto">Auto</option>
                     <option value="en">English</option>
                     <option value="hi">Hindi</option>
@@ -2507,7 +2498,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
 
         <!-- ──────────────── PAGE 3: MEDICINES & INTERACTIONS ──────────────── -->
-        <div class="app-page" id="page-drugs">
+        <div class="app-page" id="page-drugs"><p class="cb-note">Connected prescribing information is unavailable. Use fictional entries for this walkthrough. <button class="cb-action" onclick="switchAppPage('page-catalog')">Browse examples</button> <button class="cb-action" onclick="switchAppPage('page-interactions')">Check sample interactions</button></p>
           <div style="max-width:960px; margin:0 auto;">
             <div style="margin-bottom:24px;">
               <h2 style="font-size:22px; font-weight:800; color:var(--ink); margin-bottom:6px;">Medicines, Safety & Interaction Intelligence</h2>
@@ -2706,7 +2697,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
 
         <!-- ──────────────── PAGE 5: APPOINTMENTS ──────────────── -->
-        <div class="app-page" id="page-appointments">
+        <div class="app-page" id="page-appointments"><p class="cb-note">Practice booking only. No provider will be contacted.</p>
           <div style="max-width:920px; margin:0 auto;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
               <div style="background:var(--sf); border:1px solid var(--l); border-radius:20px; padding:24px; box-shadow:var(--sh);">
@@ -2752,7 +2743,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
 
         <!-- ──────────────── PAGE 6: LAB REPORT EXPLAINER ──────────────── -->
-        <div class="app-page" id="page-reports">
+        <div class="app-page" id="page-reports"><p class="cb-note">Use a fictional document. This demo shows a fixed example and never sends or analyzes your file. <button class="cb-action" type="button" onclick="processStandaloneReportFile(new File([&quot;Sample&quot;], &quot;sample.txt&quot;))">Try a sample report</button></p>
           <div style="max-width:820px; margin:0 auto;">
             <div style="background:var(--sf); border:1px solid var(--l); border-radius:20px; padding:36px; box-shadow:var(--sh); text-align:center;">
               <div style="font-size:44px; margin-bottom:14px;">📁</div>
@@ -3125,7 +3116,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
 
         <!-- ──────────────── PAGE 10: STUDENT KNOWLEDGE ASSESSMENT ──────────────── -->
-        <div class="app-page" id="page-assessment">
+        <div class="app-page" id="page-assessment"><p class="cb-note">Try the sample assessment while the course question bank is pending. <button class="cb-action" onclick="switchAppPage('page-mock')">Start practice exam</button></p>
           <div style="max-width:840px; margin:0 auto;">
             <div style="background:var(--sf); border:1px solid var(--l); border-radius:20px; padding:32px; box-shadow:var(--sh); margin-bottom:24px;">
               <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
@@ -3141,7 +3132,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
 
         <!-- ──────────────── PAGE 11: EVIDENCE & MEDICAL STUDIES ──────────────── -->
-        <div class="app-page" id="page-evidence">
+        <div class="app-page" id="page-evidence"><p class="cb-note">This demo searches a small reading list. Try “pneumonia” or “chest pain”.</p>
           <div style="max-width:880px; margin:0 auto;">
             <div style="background:var(--sf); border:1px solid var(--l); border-radius:20px; padding:24px; box-shadow:var(--sh); margin-bottom:24px;">
               <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">📖 Clinical Evidence & Peer-Reviewed Literature Hub</h3>
@@ -3231,7 +3222,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
             <div id="profile-edit-section" style="display:block; margin-top:16px;">
               <div class="bookkr-section-title">EDIT PERSONAL DETAILS & PASSWORD</div>
               <div class="bookkr-card" style="padding:22px 20px;">
-                <form id="form-edit-profile" onsubmit="handleSaveProfile(event)" style="display:flex; flex-direction:column; gap:16px;">
+                <form id="form-edit-profile" onsubmit="previewOnly(event)" style="display:flex; flex-direction:column; gap:16px;">
                   <div>
                     <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px; color:var(--ink);">Full Name</label>
                     <input type="text" id="edit-profile-name" class="form-input" style="width:100%; box-sizing:border-box;" placeholder="Enter your full name" required />
@@ -3321,11 +3312,11 @@ body:has(#encounter-studio[open]){overflow:hidden}
             <!-- Sign Out Card (Red) -->
             <div class="bookkr-section-title">ACCOUNT</div>
             <div class="bookkr-card">
-              <div class="bookkr-row" onclick="exportAccountData()">
+              <div class="bookkr-row" onclick="switchAppPage('page-preferences')">
                 <span class="title">Export My Data</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </div>
-              <div class="bookkr-row" onclick="openDeleteAccountModal()">
+              <div class="bookkr-row" onclick="previewOnly(event)">
                 <span class="title" style="color:var(--danger);">Delete Account Data</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </div>
@@ -3337,78 +3328,10 @@ body:has(#encounter-studio[open]){overflow:hidden}
               </div>
             </div>
           
-        <div class="app-page" id="page-student-tools">
-          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
-            <h3 style="font-size:20px;font-weight:800;">🎓 Virtual Patients, Practice & Readiness</h3>
-            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap student flow: virtual patients, case library, practice, readiness, research corner and community. Demo data only.</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Virtual patients</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Browse by disease or topic, then start the simulator (7 languages) with the AI tutor.<br><br><button class="bt sm" onclick="switchAppPage('page-directory')">Browse cases</button> <button class="bt sm o" onclick="switchAppPage('page-consult')">Start simulator</button><p style="margin-top:10px;">After a case you get a <b>debrief and score</b>: reasoning steps, missed red flags and citations.</p></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Case library</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Cases grouped <b>by disease</b> and <b>by topic</b> (cardiology, respiratory, endocrine…).<br><br><button class="bt sm o" onclick="switchAppPage('page-directory')">Open case library</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>AI tutor</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Chat with citations, latest studies in line, and <b>explain at my level</b> (simple → exam → clinical).<br><br><button class="bt sm o" onclick="switchAppPage('page-consult')">Ask the AI tutor</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Practice — MCQ</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;"><span id="sm-mcq-q">Which score estimates stroke risk in atrial fibrillation?</span><br><br><button class="bt sm o" onclick="smMcq(this,false)">CURB-65</button> <button class="bt sm o" onclick="smMcq(this,true)">CHA₂DS₂-VASc</button> <button class="bt sm o" onclick="smMcq(this,false)">qSOFA</button><p id="sm-mcq-out" style="margin-top:10px;"></p></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Practice — notes, spaced revision, mock exams</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Notes are saved per topic. Spaced revision resurfaces weak cards; mock exams run timed with a debrief.<br><br><button class="bt sm o" onclick="smFlash(this)">Show revision card</button> <button class="bt sm o" onclick="switchAppPage('page-assessment')">Mock exam</button><p id="sm-flash-out" style="margin-top:10px;"></p></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Readiness & skill map</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Exam readiness <b>72%</b> · Clinical readiness <b>64%</b><br>Skill map: History taking ●●●○ · Examination ●●○○ · Reasoning ●●●○ · Communication ●●●●</div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Research corner</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Latest developments and AI-flagged future research gaps, with citations.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Open research corner</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Community</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Study groups, plus your logbook and portfolio of completed cases.<br><br><button class="bt sm o" onclick="switchAppPage('page-community')">Study groups</button> <button class="bt sm o" onclick="toast('Logbook: 12 demo cases completed.')">Logbook & portfolio</button></div></div>
-            </div>
-
           </div>
         </div>
 
-        <div class="app-page" id="page-doctor-tools">
-          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
-            <h3 style="font-size:20px;font-weight:800;">🩺 Command Centre & My Practice</h3>
-            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap doctor flow: command centre, case workspace shortcuts, patient link, research radar and my practice. Demo data only.</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Command centre</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Today: <b>3 cases</b> awaiting review · <b>2 appointments</b> · 1 report uploaded.<br><br><button class="bt sm" onclick="switchAppPage('page-cases')">Case list & new case</button> <button class="bt sm o" onclick="switchAppPage('page-appointments')">Appointments</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Case workspace</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Overview and timeline, symptoms to differentials (AI), report upload and analysis (AI), treatment options (AI), evidence rail, inline calculators, progress notes, export and share.<br><br><button class="bt sm o" onclick="switchAppPage('page-cases')">Open case workspace</button> <button class="bt sm o" onclick="switchAppPage('page-calculators')">Inline calculators</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Patient link</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Share a secure link so the patient can add symptoms, reports and medicines to the case.<br><br><button class="bt sm o" onclick="toast('Demo patient link copied (illustrative only).')">Copy patient link</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Scales, calculators & drugs</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Scales and calculators by specialty, drug directory and interaction checker.<br><br><button class="bt sm o" onclick="switchAppPage('page-calculators')">Scales & calculators</button> <button class="bt sm o" onclick="switchAppPage('page-drugs')">Drug directory & interactions</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Research radar (AI)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">New studies matched to your cases and specialty, with save and alerts.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Open research radar</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>My practice</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Templates, peer discussion and CME log.<br><br><button class="bt sm o" onclick="openClinicalToolsModal('templates')">Templates</button> <button class="bt sm o" onclick="switchAppPage('page-community')">Peer discussion</button> <button class="bt sm o" onclick="openClinicalToolsModal('cme')">CME log</button></div></div>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="app-page" id="page-patient-tools">
-          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
-            <h3 style="font-size:20px;font-weight:800;">🏥 Find a Doctor, Health Library & Emergency Help</h3>
-            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap patient flow: AI health assistant, find a doctor, medicines, my health, Care Link, health library and emergency help. Demo data only.</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>AI health assistant (AI)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Describe symptoms to get a triage result. Red-flag symptoms trigger escalation guidance, never a diagnosis.<br><br><button class="bt sm" onclick="switchAppPage('page-consult')">Start AI health assistant</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Find a doctor</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;"><input id="sm-doc-q" class="form-input" placeholder="Search specialty or name" oninput="smDoctors()"><div id="sm-doc-list" style="margin-top:12px;"></div></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Medicines</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">A to Z drug information, interaction checker and your medicine list.<br><br><button class="bt sm o" onclick="switchAppPage('page-drugs')">A–Z & interaction checker</button> <button class="bt sm o" onclick="switchAppPage('page-medicines')">My medicine list</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>My health</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Report explainer (AI) and symptom diary.<br><br><button class="bt sm o" onclick="switchAppPage('page-reports')">Report explainer</button> <button class="bt sm o" onclick="switchAppPage('page-diary')">Symptom diary</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Care Link</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Share selected updates with family or a caregiver, with your consent.<br><br><button class="bt sm o" onclick="switchAppPage('page-care-link')">Open Care Link</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Health library</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Plain-language condition pages, drug pages, free calculators and evidence digest.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Evidence digest</button> <button class="bt sm o" onclick="switchAppPage('page-calculators')">Free calculators</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>🚨 Emergency help</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;"><b>Chest pain, severe breathlessness, stroke signs, heavy bleeding or suicidal thoughts: call your local emergency number now.</b> Do not wait for an AI reply.<br><br><button class="bt sm o" onclick="switchAppPage('page-places')">Find nearby care</button></div></div>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="app-page" id="page-trust">
-          <div style="max-width:960px;margin:0 auto;padding-bottom:40px;">
-            <h3 style="font-size:20px;font-weight:800;">🛡️ Product Tours, Trust Centre, Account & Admin</h3>
-            <p style="color:var(--m);font-size:13px;line-height:1.6;margin:6px 0 20px;">Sitemap public, account, trust and admin sections. Demo previews only; no real account or patient data.</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Product tours</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Guided tours for <b>students, doctors, patients and institutions</b>.<br><br><button class="bt sm o" onclick="toast('Student tour: Learn home → Virtual patients → Practice → Readiness.')">Students</button> <button class="bt sm o" onclick="toast('Doctor tour: Command centre → Case workspace → Research radar.')">Doctors</button> <button class="bt sm o" onclick="toast('Patient tour: AI assistant → Find a doctor → My health.')">Patients</button> <button class="bt sm o" onclick="toast('Institution tour: Cohorts → Assignments → Readiness reports.')">Institutions</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Open knowledge library</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Drug pages, condition pages, free calculators and evidence digest — no sign-up needed.<br><br><button class="bt sm o" onclick="switchAppPage('page-evidence')">Evidence digest</button> <button class="bt sm o" onclick="switchAppPage('page-pricing')">Pricing</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Trust centre</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">How our AI works, evidence policy, review board, safety and limits.<br><br><button class="bt sm o" onclick="switchAppPage('page-legal')">Open trust centre</button> <button class="bt sm o" onclick="switchAppPage('page-about')">About, contact, legal</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Sign-up gateway</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Choose role, choose language, verification and consent before any health data is stored.<br><br><button class="bt sm o" onclick="switchAppPage('page-profile')">Profile & role</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Account</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Profile and role, plan and billing, notifications, export or delete data.<br><br><button class="bt sm o" onclick="switchAppPage('page-profile')">Account settings</button> <button class="bt sm o" onclick="switchAppPage('page-pricing')">Plan & billing</button> <button class="bt sm o" onclick="toast('Demo: data export/delete would need account verification.')">Export or delete data</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Privacy and consent</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Consent is per purpose and can be withdrawn; sharing (Care Link, patient link) is opt-in only.<br><br><button class="bt sm o" onclick="switchAppPage('page-legal')">Privacy & consent</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>AI transparency</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Every AI answer shows citations, confidence and limits, with a report-an-error route.<br><br><button class="bt sm o" onclick="switchAppPage('page-legal')">AI transparency</button> <button class="bt sm o" onclick="toast('Demo: error report noted for the review queue.')">Report an error</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Shared knowledge core</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Global search and Ask AI, drug directory (class browser, drug page, brand finder, compare drugs), interaction checker (multi-drug, severity and mechanism, food/herb alerts), scales and calculators (by specialty, formula and interpretation, learning or clinical mode), evidence hub and research radar.<br><br><button class="bt sm o" onclick="switchAppPage('page-drugs')">Drug directory</button> <button class="bt sm o" onclick="switchAppPage('page-calculators')">Scales & calculators</button> <button class="bt sm o" onclick="switchAppPage('page-evidence')">Evidence hub</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Language & accessibility</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">7 languages with right-to-left support and a low-bandwidth mode. Use the language selector in the top bar.</div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Admin console (demo preview)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Content manager, review queue, verification queue and privacy-safe analytics.<br><br><button class="bt sm o" onclick="toast('Demo preview: 2 items in review queue, 1 in verification queue.')">View queues</button></div></div>
-              <div style="background:var(--sf);border:1px solid var(--l);border-radius:20px;padding:24px;box-shadow:var(--sh)"><b>Institution console (demo preview)</b><div style="color:var(--m);font-size:13px;line-height:1.6;margin-top:8px;">Cohorts and faculty view, assignments and readiness reports.<br><br><button class="bt sm o" onclick="toast('Demo preview: cohort readiness 68%, 3 assignments open.')">Cohorts & readiness</button></div></div>
-            </div>
-
-          </div>
-        </div>
-
+        <!-- Role-specific demo workspaces are mounted by demo-tools.js. -->
         <!-- ──────────────── PAGE 13: ABOUT US & CLINICAL METHODOLOGY ──────────────── -->
         <div class="app-page" id="page-about">
           <div style="max-width:960px; margin:0 auto; padding-bottom:40px;">
@@ -3508,7 +3431,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
         
         <!-- ──────────────── PAGE 15: PRICING & PLAN TIERS (Sprint 3) ──────────────── -->
-        <div class="app-page" id="page-pricing">
+        <div class="app-page" id="page-pricing"><p class="cb-note">Sample plans for discussion only. No payments are collected.</p>
           <div style="max-width:1080px; margin:0 auto; padding-bottom:50px;">
             <div style="text-align:center; margin-bottom:32px;">
               <div class="bookkr-section-title">TRANSPARENT VALUE</div>
@@ -3538,7 +3461,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
                     <li>Nearby Accredited Clinics Map</li>
                   </ul>
                 </div>
-                <button class="bt sm o" onclick="selectPlanTier('patient_free')" style="width:100%;">Current Plan</button>
+                <button class="bt sm o" onclick="previewOnly(event)" style="width:100%;">Current Plan</button>
               </div>
 
               <!-- Physician Pro Tier -->
@@ -3560,7 +3483,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
                     <li>Doctor-Patient Link Invitation System</li>
                   </ul>
                 </div>
-                <button class="bt sm" onclick="selectPlanTier('doctor_pro')" style="width:100%;">Upgrade to Doctor Pro</button>
+                <button class="bt sm" onclick="previewOnly(event)" style="width:100%;">Upgrade to Doctor Pro</button>
               </div>
 
               <!-- Student Pass Tier -->
@@ -3580,7 +3503,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
                     <li>Physiological Risk Formulas</li>
                   </ul>
                 </div>
-                <button class="bt sm o" onclick="selectPlanTier('student_pass')" style="width:100%;">Get Student Pass</button>
+                <button class="bt sm o" onclick="previewOnly(event)" style="width:100%;">Get Student Pass</button>
               </div>
 
               <!-- Institution Tier -->
@@ -3608,7 +3531,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         </div>
         
         <!-- ──────────────── PAGE 14: TRUST, SAFETY & LEGAL CENTRE ──────────────── -->
-        <div class="app-page" id="page-legal">
+        <div class="app-page" id="page-legal"><p class="cb-note">These are proposed terms for review. This static preview has no connected account, clinical services or cloud storage.</p>
           <div style="max-width:960px; margin:0 auto; padding-bottom:40px;">
             <div style="margin-bottom:24px;">
               <div class="bookkr-section-title">COMPLIANCE, PRIVACY & TRANSPARENCY</div>
@@ -3651,8 +3574,8 @@ body:has(#encounter-studio[open]){overflow:hidden}
                 • <strong>Right to Portability & Erasure</strong>: You have total control over your medical records. You can download an encrypted JSON archive of your entire data history or permanently delete your account at any time via your Profile settings.
               </p>
               <div style="display:flex; gap:10px; margin-top:14px;">
-                <button class="bt sm o" onclick="exportUserData()">Export My Health Data (JSON)</button>
-                <button class="bt sm" style="background:var(--danger); border-color:var(--danger); color:#fff;" onclick="openDeleteAccountModal()">Request Account Deletion</button>
+                <button class="bt sm o" onclick="previewOnly(event)">Export My Health Data (JSON)</button>
+                <button class="bt sm" style="background:var(--danger); border-color:var(--danger); color:#fff;" onclick="previewOnly(event)">Request Account Deletion</button>
               </div>
             </div>
 
@@ -3707,7 +3630,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         <button class="ib" onclick="closeGlobalSearch()" aria-label="Close global search">✕</button>
       </div>
       <form onsubmit="runGlobalSearch(event)" style="display:flex; gap:8px;">
-        <input id="global-search-input" class="form-input" placeholder="Search Common Cold, Aspirin, chest pain…" autocomplete="off" style="flex:1;" />
+        <input id="global-search-input" class="form-input" placeholder="Search tools, cases or medicines" autocomplete="off" style="flex:1;" />
         <button type="submit" class="bt">Search</button>
       </form>
       <div id="global-search-results" style="display:grid; gap:8px; margin-top:16px;"></div>
@@ -3757,6 +3680,11 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
       <h2 style="margin:0 0 6px;font-size:22px;letter-spacing:-.03em">Choose your workspace</h2>
       <p id="auth-modal-description" class="demo-auth-note" style="margin:0 0 16px;text-align:left">Select one of the synthetic demo profiles. No password or real account is used.</p>
+      <div id="demo-onboarding" hidden>
+        <label>Dialogue language <select class="form-input" id="signup-language"></select></label>
+        <label><input type="checkbox" id="signup-verify"> Simulate profile verification</label>
+        <label><input type="checkbox" id="signup-consent"> I agree to use fictional data only</label>
+      </div>
       <div class="demo-profile-list" aria-label="Demo profiles">
         <button type="button" class="demo-profile-card" data-demo-role="patient" onclick="quickDemoPatientLogin()">
           <span class="demo-profile-avatar" aria-hidden="true">👤</span>
@@ -3848,6 +3776,9 @@ body:has(#encounter-studio[open]){overflow:hidden}
     async function apiFetch(url, options = {}) {
       const path = new URL(url, window.location.href).pathname;
       const method = (options.method || 'GET').toUpperCase();
+      const preview = DemoStore.request(url,method,options.body);
+      if (preview) return preview;
+      if (path === '/diseases') return demoJsonResponse({diseases: EncounterStudio.samples.flatMap(c=>c.items.map(item=>item.condition))});
       if (path === '/api/auth/me') {
         const user = JSON.parse(localStorage.getItem('cb_demo_user') || 'null');
         return demoJsonResponse(user
@@ -3857,15 +3788,9 @@ body:has(#encounter-studio[open]){overflow:hidden}
       if (path === '/api/portal/status') {
         return demoJsonResponse({mode:'demo', ready:true, staff_role:null, client_held:[]});
       }
-      if (path === '/api/portal/invitations' && method === 'GET') {
-        return demoJsonResponse({items:[]});
-      }
       if (path.startsWith('/api/portal/records/') && method === 'GET') {
         const kind = path.slice('/api/portal/records/'.length);
         return demoJsonResponse({items:frontendDemoData[kind] || [], mode:'demo'});
-      }
-      if (path === '/api/appointments' && method === 'GET') {
-        return demoJsonResponse({appointments:[]});
       }
       return demoJsonResponse({
         detail:'This frontend-only preview has no connected backend. Authentication and data services will be added later.'
@@ -3919,14 +3844,19 @@ body:has(#encounter-studio[open]){overflow:hidden}
       const params = new URLSearchParams(window.location.search);
       const demoRole = (params.get('demo') || '').toLowerCase();
       const validDemoRole = ['doctor', 'patient', 'student'].includes(demoRole);
-      const authMode = params.get('auth');
+      const authMode = params.get('auth') || ({'/signin':'signin','/signup':'signup'})[location.pathname];
       const authRole = (params.get('role') || '').toLowerCase();
       const openAuth = authMode === 'signin' || authMode === 'signup';
       if (validDemoRole) {
         await quickDemoLogin(demoRole);
+        const view = params.get('view');
+        const target = view==='link' ? 'page-care-link' : 'page-'+view;
+        if (currentUser && ROLE_PERMISSIONS[currentUser.role].includes(target)) switchAppPage(target);
+        if (view==='student-tools' && currentUser?.role==='student' && ['0','1'].includes(params.get('sample'))) DemoTools.startInterview(Number(params.get('sample')));
+        if (view==='search') openGlobalSearch();
         return;
       }
-      const saved = localStorage.getItem('cb_demo_user');
+      const saved = !openAuth && window.location.pathname!=='/landing' && localStorage.getItem('cb_demo_user');
       if (saved) {
         try {
           const user = JSON.parse(saved);
@@ -4014,6 +3944,10 @@ body:has(#encounter-studio[open]){overflow:hidden}
     }
 
     function logoutUser() {
+      resetConsultationChat();
+      Ambience.clearRecent();
+      DemoStore.reset();
+      DemoTools.reset();
       localStorage.removeItem('cb_demo_user');
       localStorage.removeItem('cb_session');
       localStorage.removeItem('cb_token');
@@ -4054,13 +3988,20 @@ body:has(#encounter-studio[open]){overflow:hidden}
 
     /* ── QUICK DEMO WORKSPACE SIGN-IN ── */
     async function quickDemoLogin(role) {
+      const signup = !$('#demo-onboarding').hidden && $('#auth-modal').style.display==='flex';
+      if (signup && (!$('#signup-verify').checked || !$('#signup-consent').checked)) {
+        toast('Complete the verification and consent preview first.');
+        return;
+      }
       try {
         const demoPackage = await loadDemoPackage();
         const user = demoPackage.users.find(item => item.role === role);
         if (!user) throw new Error('No demo profile is configured for this role.');
+        activePage = "page-home";
         frontendDemoData = demoPackage.records[role] || {};
         closeAuthModal();
         enterAppShell(user);
+        if (signup) DemoTools.selectLanguage($('#signup-language').selectedIndex);
         toast('Previewing the ' + role + ' workspace. This is not a real account.');
       } catch (err) {
         toast(err.message || 'Could not load the demo profile.');
@@ -4092,7 +4033,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       if (!navContainer) return;
 
       if (topbarRoleBadge) {
-        const roleLabels = {patient:'👤 Patient', doctor:'🩺 Doctor', student:'🎓 Student'};
+        const roleLabels = {patient:'Patient', doctor:'Doctor', student:'Student'};
         topbarRoleBadge.textContent = roleLabels[role] || 'Workspace';
         topbarRoleBadge.className = 'role-locked-badge badge-' + role;
       }
@@ -4107,27 +4048,8 @@ body:has(#encounter-studio[open]){overflow:hidden}
         if (avatarCircle) avatarCircle.className = 'user-avatar-circle doc';
         if (topAvatar) topAvatar.className = 'user-avatar-circle doc';
         const roleDesc = $('#home-role-desc');
-        if (roleDesc) roleDesc.textContent = 'Demo physician workspace. Case, NPI, medicine, and calculator screens show illustrative UI; backend services are not connected.';
+        if (roleDesc) roleDesc.textContent = 'Review a fictional encounter, compare findings and prepare a handoff.';
 
-        navContainer.innerHTML = `
-          <div class="sidebar-section-title">CLINICAL WORKSPACE</div>
-          <button class="nav-btn" onclick="switchAppPage('page-home')" id="nav-btn-home"><span class="icon">🏠</span> Home</button>
-          <button class="nav-btn" onclick="switchAppPage('page-cases')" id="nav-btn-cases"><span class="icon">📂</span> Doctor Cases & Patients</button>
-          <button class="nav-btn" onclick="switchAppPage('page-consult')" id="nav-btn-consult"><span class="icon">🩺</span> Clinical AI Consultation</button>
-          <button class="nav-btn" onclick="switchAppPage('page-drugs')" id="nav-btn-drugs"><span class="icon">💊</span> Medicines & Comparison</button>
-          <button class="nav-btn" onclick="switchAppPage('page-npi')" id="nav-btn-npi"><span class="icon">📋</span> NPI License Verification</button>
-          <button class="nav-btn" onclick="switchAppPage('page-calculators')" id="nav-btn-calculators"><span class="icon">🧮</span> Clinical Calculators</button>
-          <button class="nav-btn" onclick="switchAppPage('page-appointments')" id="nav-btn-appointments"><span class="icon">📅</span> Patient Appointments</button>
-          <button class="nav-btn" onclick="switchAppPage('page-evidence')" id="nav-btn-evidence"><span class="icon">📚</span> Evidence & Research Hub</button>
-          <button class="nav-btn" onclick="switchAppPage('page-doctor-tools')" id="nav-btn-doctor-tools"><span class="icon">🧭</span> Command Centre & My Practice</button>
-          <button class="nav-btn" onclick="switchAppPage('page-trust')" id="nav-btn-trust"><span class="icon">🛡️</span> Trust, Account & Admin</button>
-          <div class="sidebar-section-title">PRACTICE & TOOLS</div>
-          <button class="nav-btn" onclick="openClinicalToolsModal('notes')"><span class="icon">📝</span> Progress Notes (SOAP)</button>
-          <button class="nav-btn" onclick="openClinicalToolsModal('templates')"><span class="icon">📄</span> Clinical Templates</button>
-          <button class="nav-btn" onclick="openClinicalToolsModal('cme')"><span class="icon">🎓</span> CME Credit Log</button>
-          <button class="nav-btn" onclick="switchAppPage('page-profile')" id="nav-btn-profile"><span class="icon">👤</span> Doctor Profile</button>
-          <button class="nav-btn danger-link" onclick="logoutUser()"><span class="icon">🚪</span> Sign Out</button>
-        `;
 
       } else if (role === 'student') {
         if (roleBadge) {
@@ -4137,24 +4059,8 @@ body:has(#encounter-studio[open]){overflow:hidden}
         if (avatarCircle) avatarCircle.className = 'user-avatar-circle';
         if (topAvatar) topAvatar.className = 'user-avatar-circle';
         const roleDesc = $('#home-role-desc');
-        if (roleDesc) roleDesc.textContent = 'Demo student workspace. Tutor, directory, assessment, and evidence screens are illustrative; backend services are not connected.';
+        if (roleDesc) roleDesc.textContent = 'Choose a virtual patient, test your reasoning and track your practice.';
 
-        navContainer.innerHTML = `
-          <div class="sidebar-section-title">STUDENT ACADEMY</div>
-          <button class="nav-btn" onclick="switchAppPage('page-home')" id="nav-btn-home"><span class="icon">🏠</span> Learn Home</button>
-          <button class="nav-btn" onclick="switchAppPage('page-consult')" id="nav-btn-consult"><span class="icon">💬</span> AI Socratic Tutor</button>
-          <button class="nav-btn" onclick="switchAppPage('page-directory')" id="nav-btn-directory"><span class="icon">🩺</span> Disease Directory</button>
-          <button class="nav-btn" onclick="switchAppPage('page-calculators')" id="nav-btn-calculators"><span class="icon">🧮</span> Clinical Calculators</button>
-          <button class="nav-btn" onclick="switchAppPage('page-assessment')" id="nav-btn-assessment"><span class="icon">🧠</span> Assessment (Held for KB)</button>
-          <button class="nav-btn" onclick="switchAppPage('page-evidence')" id="nav-btn-evidence"><span class="icon">📚</span> PubMed Research Hub</button>
-          <button class="nav-btn" onclick="switchAppPage('page-student-tools')" id="nav-btn-student-tools"><span class="icon">🎓</span> Virtual Patients & Practice</button>
-          <button class="nav-btn" onclick="switchAppPage('page-community')" id="nav-btn-community"><span class="icon">👥</span> Community & Study Groups</button>
-          <button class="nav-btn" onclick="switchAppPage('page-trust')" id="nav-btn-trust"><span class="icon">🛡️</span> Trust, Account & Admin</button>
-          
-          <div class="sidebar-section-title">ACCOUNT</div>
-          <button class="nav-btn" onclick="switchAppPage('page-profile')" id="nav-btn-profile"><span class="icon">👤</span> Student Profile</button>
-          <button class="nav-btn danger-link" onclick="logoutUser()"><span class="icon">🚪</span> Sign Out</button>
-        `;
 
       } else {
         // Patient Role (Default)
@@ -4165,30 +4071,16 @@ body:has(#encounter-studio[open]){overflow:hidden}
         if (avatarCircle) avatarCircle.className = 'user-avatar-circle';
         if (topAvatar) topAvatar.className = 'user-avatar-circle';
         const roleDesc = $('#home-role-desc');
-        if (roleDesc) roleDesc.textContent = 'Demo patient workspace. Health, medicine, appointment, and report screens use illustrative data; backend services are not connected.';
+        if (roleDesc) roleDesc.textContent = 'Review your sample health records, explore medicines or find care nearby.';
 
-        navContainer.innerHTML = `
-          <div class="sidebar-section-title">YOUR HEALTH</div>
-          <button class="nav-btn" onclick="switchAppPage('page-home')" id="nav-btn-home"><span class="icon">🏠</span> Home</button>
-          <button class="nav-btn" onclick="switchAppPage('page-consult')" id="nav-btn-consult"><span class="icon">💬</span> AI Consultation</button>
-          <button class="nav-btn" onclick="switchAppPage('page-medicines')" id="nav-btn-medicines"><span class="icon">💊</span> Medicines & Reminders</button>
-          <button class="nav-btn" onclick="switchAppPage('page-diary')" id="nav-btn-diary"><span class="icon">📔</span> Health Diary</button>
-          <button class="nav-btn" onclick="switchAppPage('page-care-link')" id="nav-btn-care-link"><span class="icon">👨‍👩‍👧</span> Care Link & Family</button>
-          <button class="nav-btn" onclick="switchAppPage('page-places')" id="nav-btn-places"><span class="icon">🏥</span> Find Clinics & Care</button>
-          <button class="nav-btn" onclick="switchAppPage('page-appointments')" id="nav-btn-appointments"><span class="icon">📅</span> My Appointments</button>
-          <button class="nav-btn" onclick="switchAppPage('page-reports')" id="nav-btn-reports"><span class="icon">📁</span> Lab Report Explainer</button>
-          <button class="nav-btn" onclick="switchAppPage('page-patient-tools')" id="nav-btn-patient-tools"><span class="icon">🏥</span> Find a Doctor & Health Library</button>
-          <button class="nav-btn" onclick="switchAppPage('page-drugs')" id="nav-btn-drugs"><span class="icon">💊</span> Medicines A–Z & Interactions</button>
-          <button class="nav-btn" onclick="switchAppPage('page-trust')" id="nav-btn-trust"><span class="icon">🛡️</span> Trust, Account & Admin</button>
-          
-          <div class="sidebar-section-title">ACCOUNT & SUPPORT</div>
-          <button class="nav-btn" onclick="switchAppPage('page-profile')" id="nav-btn-profile"><span class="icon">👤</span> Profile</button>
-          <button class="nav-btn" onclick="toast('Emergency guidance: In acute distress, call 911 immediately.')"><span class="icon">❓</span> Help & Support</button>
-          <button class="nav-btn danger-link" onclick="logoutUser()"><span class="icon">🚪</span> Sign Out</button>
-        `;
 
       }
 
+      resetConsultationChat();
+      Ambience.clearRecent();
+      DemoStore.reset();
+      DemoTools.reset();
+      WorkspaceMenu.mount(navContainer, role);
       renderDashboardForRole(role, metricsContainer, actionsContainer);
       updateSidebarActiveNav();
     }
@@ -4205,12 +4097,12 @@ body:has(#encounter-studio[open]){overflow:hidden}
             ['Health diary', count('diary'), count('diary') === 1 ? 'synthetic sample entry' : 'synthetic sample entries'],
             ['Medicine list', count('medicine'), count('medicine') === 1 ? 'illustrative item' : 'illustrative items'],
             ['Reminders', count('reminder'), 'Preview only · no alerts are scheduled'],
-            ['Appointments', '0', 'No sample appointments']
+            ['Appointments', DemoStore.exportData().visits.filter(v=>v.status!=='Cancelled').length, 'Sample bookings only']
           ],
           actions: [
             ['page-diary', '📔', 'Health diary', 'Review the synthetic symptom entry and explore the diary interface.'],
             ['page-medicines', '💊', 'Medicine list', 'Explore the example item and reminder controls.'],
-            ['page-appointments', '📅', 'Appointments', 'Review the appointment area; no bookings are stored.'],
+            ['page-appointments', '📅', 'Appointments', 'View your sample visits or practice booking an appointment.'],
             ['page-consult', '💬', 'Consultation', 'Explore the clinical chat interface with a general question.']
           ]
         },
@@ -4277,16 +4169,12 @@ body:has(#encounter-studio[open]){overflow:hidden}
       switchAppPage(destinations[currentUser?.role] || 'page-home');
     }
 
+
+
+
     function updateSidebarActiveNav() {
-      document.querySelectorAll('#sidebar-nav-container .nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-      const key = activePage ? activePage.replace('page-', '') : 'home';
-      const activeBtn = document.getElementById('nav-btn-' + key);
-      if (activeBtn) activeBtn.classList.add('active');
+      WorkspaceMenu.highlight(activePage);
     }
-
-
     // Dark Mode Theme Toggle
     const root = document.documentElement;
     try {
@@ -4304,7 +4192,10 @@ body:has(#encounter-studio[open]){overflow:hidden}
     }
 
     function openGlobalSearch() {
+      WorkspaceMenu.close();
       const modal = $('#global-search-modal');
+      $('#global-search-input').value = '';
+      runGlobalSearch();
       modal.style.display = 'flex';
       setTimeout(() => $('#global-search-input')?.focus(), 50);
     }
@@ -4494,15 +4385,15 @@ body:has(#encounter-studio[open]){overflow:hidden}
       const enabled = document.body.classList.toggle('low-bandwidth');
       localStorage.setItem('cb_low_bandwidth', enabled ? '1' : '0');
       document.querySelectorAll('img, video').forEach(el => el.style.display = enabled ? 'none' : '');
-      $('#low-bandwidth-btn')?.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      Ambience.refresh();
       toast(enabled ? 'Low-bandwidth mode enabled' : 'Low-bandwidth mode disabled');
     }
 
     const SITE_NAVIGATION_MAP = [
       {keys:['symptom','checker','triage','consult','chat','ai assistant','ask ai'], title:'AI Consultation / Symptom Checker', page:'page-consult', public:'#assistant', selector:'#consult-prompt-input', role:'any',
-       steps:['Open AI Consultation from the left workspace menu.','Describe symptoms or ask a clinical question.','Use voice or report upload for supported inputs.','Review the triage and follow-up options.']},
+       steps:['Choose Consultation in the workspace menu.','Describe symptoms or ask a clinical question.','Use voice or report upload for supported inputs.','Review the triage and follow-up options.']},
       {keys:['home','dashboard','command centre','learn home'], title:'Home Dashboard', page:'page-home', public:'#home', role:'any',
-        steps:['Use the left sidebar.','Select Home to open your role-specific dashboard.','Your dashboard contains shortcuts for role-specific tools.']},
+        steps:['Use the navigation bar or the menu button.','Select Home to open your role-specific dashboard.','Your dashboard contains shortcuts for role-specific tools.']},
       {keys:['medicine','medicines','drug','interaction','fda','rxnorm','pharmacy'], title:'Medicines and Drug Safety', page:'page-drugs', public:'#features', selector:'#drug-search-input', role:'any',
        steps:['Open Medicines & Safety or Drug Interaction Matrix from the left sidebar.','Enter a drug name for warnings, or enter two drugs for interaction checks.','Review the displayed clinical precautions and consult a professional where needed.']},
       {keys:['hospital','clinic','nearby','doctor','facility','find care','urgent care'], title:'Find Healthcare Facilities', page:'page-places', public:'#roles', selector:'#places-location-input', role:'patient',
@@ -4530,7 +4421,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       {keys:['privacy','consent','delete account','export data','terms','support','safety','legal'], title:'Privacy, Safety and Legal', page:'page-profile', public:'#faq', selector:'#legal-modal', role:'any',
        steps:['Open Profile from the sidebar or account avatar.','Scroll to Help and Legal.','Choose AI Safety, Terms, Privacy, or Support.','Use Export My Data or Delete Account Data under Account.']},
       {keys:['language','translation','rtl','arabic','multilingual','low bandwidth','network'], title:'Language and Accessibility', page:null, public:'#th', role:'any',
-       steps:['Open AI Consultation from the left workspace menu.','Use the language selector beside the chat composer.','Choose English, Hindi, Telugu, Spanish, Russian, Arabic, or Kyrgyz.','Arabic chat enables right-to-left presentation.','The public website remains in English.']},
+       steps:['Choose Consultation in the workspace menu.','Use the language selector beside the chat composer.','Choose English, Hindi, Telugu, Spanish, Russian, Arabic, or Kyrgyz.','Arabic chat enables right-to-left presentation.','The public website remains in English.']},
       {keys:['sign in','login','signin','create account','sign up','register','role'], title:'Sign In or Create Account', page:null, public:'#nav-signin-btn', role:'guest',
        steps:['Select Sign In in the top navigation.','Choose Patient, Doctor, or Student.','Create Account or Sign In using the account tabs.','If already signed in, use My Profile.']},
       {keys:['global search','search website','find page','navigate','where is'], title:'Global Website Search', page:null, public:'#global-search-modal', role:'any',
@@ -4568,7 +4459,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       }
 
       activePage = pageId;
-      updateSidebarActiveNav();
+      Ambience.recordVisit(pageId);
       $$('.app-page').forEach(p => p.classList.remove('active'));
       const target = $('#' + pageId);
       if (target) target.classList.add('active');
@@ -4601,18 +4492,21 @@ body:has(#encounter-studio[open]){overflow:hidden}
         ,'page-trust': ['Trust Centre, Account & Admin', 'Product tours, privacy, AI transparency, institution console']
       };
 
-      const meta = titles[pageId] || ['ClinicalBeat Workspace', 'Clinical Intelligence'];
+      const meta = DemoTools.render(pageId) || titles[pageId] || ['ClinicalBeat Workspace', 'Clinical Intelligence'];
       $('#app-page-heading').textContent = meta[0];
       $('#app-page-subheading').textContent = meta[1];
 
       // Toggle chat-mode on content container for full-height ChatGPT-style chat
       const scrollContent = $('.app-scroll-content');
       if (scrollContent) {
+        scrollContent.scrollTop = 0;
         scrollContent.classList.toggle('chat-mode', pageId === 'page-consult');
       }
 
       updateSidebarActiveNav();
 
+      if (pageId === 'page-home') renderDashboardForRole(userRole, $('#home-metrics-container'), $('#home-actions-container'));
+      if (pageId === 'page-cases' && !$('#case-detail').textContent.trim()) $('#case-detail').textContent='Select a demo case or create a new one.';
       if (pageId === 'page-directory') loadFullDiseaseDirectory();
       if (pageId === 'page-appointments') loadUpcomingAppointments();
       if (pageId === 'page-profile' && currentUser) {
@@ -4630,31 +4524,14 @@ body:has(#encounter-studio[open]){overflow:hidden}
       }
     }
 
-    function updateSidebarActiveNav() {
-      const pageNavMap = {
-        'page-home': '#nav-btn-home',
-        'page-consult': '#nav-btn-consult',
-        'page-drugs': '#nav-btn-drugs',
-        'page-places': '#nav-btn-places',
-        'page-appointments': '#nav-btn-appointments',
-        'page-reports': '#nav-btn-reports',
-        'page-npi': '#nav-btn-npi',
-        'page-calculators': '#nav-btn-calculators',
-        'page-directory': '#nav-btn-directory',
-        'page-assessment': '#nav-btn-assessment',
-        'page-evidence': '#nav-btn-evidence',
-        'page-profile': '#nav-btn-profile'
-      };
 
-      $$('.nav-btn').forEach(b => b.classList.remove('active'));
-      const activeNavId = pageNavMap[activePage];
-      if (activeNavId && $(activeNavId)) {
-        $(activeNavId).classList.add('active');
-      }
-    }
 
     /* ── DEMO PROFILE PICKER ── */
     function openAuthModal(mode, rolePref) {
+      $('#demo-onboarding').hidden = mode !== 'signup';
+      $('#signup-verify').checked = $('#signup-consent').checked = false;
+      $('#signup-language').innerHTML = $('#app-language-select').innerHTML;
+      $('#signup-language').selectedIndex = $('#app-language-select').selectedIndex;
       const description = $('#auth-modal-description');
       if (description) description.textContent = mode === 'signup'
         ? 'Account creation is not connected in this static preview. Choose a synthetic profile to explore its workspace.'
@@ -4758,25 +4635,33 @@ body:has(#encounter-studio[open]){overflow:hidden}
     });
     /* ── CHATGPT-STYLE SIDEBAR TOGGLE & SHORTCUTS ── */
     function toggleAppSidebar() {
-      const isMobile = window.innerWidth < 640;
+      WorkspaceMenu.close();
+      const isMobile = window.innerWidth < 960;
+      if (!isMobile) { document.getElementById("nav-btn-home")?.focus(); return; }
       const app = $('#view-app');
       const sb = $('#app-sidebar');
       if (isMobile) {
         if (app) app.classList.toggle('mobile-sidebar-open');
         if (sb) sb.classList.toggle('mobile-open');
-      } else {
-        if (app) app.classList.toggle('sidebar-collapsed');
-        if (sb) sb.classList.toggle('collapsed');
+        $('#sidebar-toggle-btn').setAttribute('aria-expanded',String(sb.classList.contains('mobile-open')));
       }
     }
 
     function closeMobileSidebar() {
+      WorkspaceMenu.close();
       const app = $('#view-app');
       const sb = $('#app-sidebar');
       if (app) app.classList.remove('mobile-sidebar-open');
       if (sb) sb.classList.remove('mobile-open');
+      $('#sidebar-toggle-btn').setAttribute('aria-expanded','false');
     }
 
+    document.addEventListener('keydown',event=>{
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase()!=='k' || !currentUser || document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      openGlobalSearch();
+    });
+    document.getElementById('global-search-input').addEventListener('input',()=>runGlobalSearch());
     // Ctrl+B / Cmd+B keyboard shortcut for sidebar toggle & Escape to dismiss
     window.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && (e.key === 'b' || e.key === 'B')) {
@@ -4793,7 +4678,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 640) {
+      if (window.innerWidth >= 960) {
         closeMobileSidebar();
       }
     });
@@ -4805,6 +4690,19 @@ body:has(#encounter-studio[open]){overflow:hidden}
     }
 
     /* ── CONSULTATION CHAT & REVERT ── */
+    const conversationSnapshots = [];
+    function toggleEditProfileCard(open) {
+      const panel = $('#profile-edit-section');
+      const visible = open ?? (panel.style.display === 'none');
+      panel.style.display = visible ? 'block' : 'none';
+      if (visible) panel.scrollIntoView({block:'nearest'});
+    }
+    function previewOnly(event) {
+      event?.preventDefault();
+      toast('This action requires a connected account.');
+    }
+    document.querySelectorAll('#form-edit-profile input').forEach(input => input.readOnly = true);
+
     function saveConversationSnapshot() {
       const stream = $('#consult-chat-stream');
       conversationSnapshots.push({html: stream.innerHTML, history: structuredClone(consultChatHistory)});
@@ -4892,7 +4790,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       sessionStorage.removeItem('cb_chat');
       conversationSnapshots.length = 0;
       $('#consult-revert-btn').disabled = true;
-      $('#consult-chat-stream').innerHTML = '<div class="chat-bubble bubble-ai">Describe your symptoms and when they started. I’ll ask about relevant additional symptoms before reviewing possible causes.</div>';
+      $('#consult-chat-stream').innerHTML = '<div class="chat-bubble bubble-ai">Scripted demo · Choose a sample case to see a response with citations. Use fictional information only.<br><button class="bt sm o" onclick="sendPromptChip(this.textContent)">Sample respiratory case</button> <button class="bt sm o" onclick="sendPromptChip(this.textContent)">Sample chest pain case</button></div>';
     }
 
     async function handleConsultChatSubmit(e) {
@@ -5205,12 +5103,12 @@ body:has(#encounter-studio[open]){overflow:hidden}
         if (loader) loader.remove();
 
         const formatted = formatClinicalMarkdown(data.reply || data.summary || 'Findings extracted.');
-        await attachReportContext(data);
+        DemoStore.attach(data);
         consultChatHistory.push({role: 'user', content: 'Uploaded report: ' + file.name});
         consultChatHistory.push({role: 'assistant', content: data.reply, meta: data.meta || {}});
         stream.insertAdjacentHTML('beforeend', `
           <div class="chat-bubble bubble-ai">
-            <b>📋 Laboratory Findings & Diagnostic Extraction:</b>
+            <b>📋 Fictional report preview</b>
             <div style="line-height:1.6; margin-top:8px;">${formatted}</div>
             <div class="evidence-tagline">
               <span>Reference Range Validated</span>
@@ -5283,11 +5181,11 @@ body:has(#encounter-studio[open]){overflow:hidden}
                 <b style="font-size:16px; color:var(--ink);">Findings for: ${escapeHtml(file.name)}</b>
                 <div style="font-size:12px; color:var(--m); margin-top:2px;">File size: ${sizeKb} KB • Format: ${ext.toUpperCase()}</div>
               </div>
-              <span class="ok" style="font-weight:600; font-size:12px;">Report Audited ✓</span>
+              <span class="ok" style="font-weight:600; font-size:12px;">Sample result</span>
             </div>
             <div style="line-height:1.6; color:var(--ink); font-size:14px;">${formattedContent}</div>
             <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--l); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span style="font-size:12px; color:var(--m);">🔒 Processed in HIPAA-compliant sandboxed memory</span>
+              <span style="font-size:12px; color:var(--m);">Local preview · File contents are not interpreted</span>
               <button class="bt" onclick="openReportInConsult()">Discuss Findings in AI Consultation →</button>
             </div>
           </div>
@@ -5314,7 +5212,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
     let latestReport = null;
     async function openReportInConsult(fileName) {
       if (!latestReport) return toast('Upload a report first.');
-      try { await attachReportContext(latestReport.data); }
+      try { DemoStore.attach(latestReport.data); }
       catch (err) { return toast(err.message); }
       switchAppPage('page-consult');
       saveConversationSnapshot();
@@ -5621,7 +5519,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
         });
         const result = await res.json();
         if (!res.ok || !result.success) throw new Error(result.detail || 'Booking was not saved.');
-        toast('Appointment request saved. Contact the provider to confirm availability.');
+        toast('Demo appointment added. No provider was contacted.');
         loadUpcomingAppointments();
         $('#apt-notes').value = '';
       } catch (err) {
@@ -5988,7 +5886,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
           <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;">Single-Use Patient Link Token</div>
           <div style="display:flex; gap:8px;">
             <input type="text" id="link-token-display" class="form-input" readonly style="font-family:monospace; font-size:12px; width:100%;" />
-            <button class="bt sm o" onclick="copyPatientLinkToken()">Copy</button>
+            <button class="bt sm o" onclick="previewOnly(event)">Copy</button>
           </div>
           <span style="font-size:11px; color:var(--m); display:block; margin-top:6px;">Patient enters this code in their Care Link or Sign-Up portal.</span>
         </div>
@@ -6260,7 +6158,7 @@ body:has(#encounter-studio[open]){overflow:hidden}
       if (!step) return;
       closeProductTour();
       if (step.action === 'site-guide') {
-        openSiteGuide();
+        toggleSiteGuide(true);
       } else if (step.targetPage) {
         switchAppPage(step.targetPage);
       }
@@ -7677,9 +7575,7 @@ FOLLOW-UP INSTRUCTIONS:
 
     // Initialize all dynamic components on DOM ready
     window.addEventListener('DOMContentLoaded', () => {
-      const savedLanguage = localStorage.getItem('cb_language') || 'en';
-      $$('#site-language-select, #app-language-select').forEach(select => { select.value = savedLanguage; });
-      if (savedLanguage !== 'en') translateWholeWebsite(savedLanguage);
+      DialoguePicker.restore();
       renderActiveReminders();
       renderConnectedCareCircle();
       renderLinkedPatientBanner();
@@ -7774,7 +7670,7 @@ const EncounterStudio = (() => {
     if(tab==='Consult'){const last=e.chat.filter(m=>m.output).at(-1)?.output;body=card('Clinical Q&A','<p>'+escape(last?.answer||e.assessment)+'</p>'+(last?.citations||e.citations).map(citation).join('')+details('Limitations and confidence','<p>Illustrative reasoning from the selected case. Examination and clinician judgment are required. Probability has not been calibrated.</p>'))}
     return '<aside class="es-panel" aria-label="Clinical intelligence"><small class="es-kicker">Decision support</small><h2>Clinical intelligence</h2><div class="es-tabs" role="tablist" aria-label="Clinical intelligence">'+panels.map(p=>`<button role="tab" id="es-tab-${p}" aria-selected="${tab===p}" tabindex="${tab===p?0:-1}" aria-controls="es-tabpanel" data-act="tab" data-val="${p}">${p}</button>`).join('')+'</div><div role="tabpanel" tabindex="0" id="es-tabpanel" aria-labelledby="es-tab-'+tab+'">'+body+context(e)+'</div></aside>';
   }
-  function sidebar(){return `<aside id="es-sidebar" class="es-side ${drawer?'open':''}" aria-label="Workspace menu"><div class="es-brand">${document.querySelector('#view-landing .cb-logo').outerHTML.replace(/id="[^"]+"/g,'')}<strong>ClinicalBeat</strong></div>${drawer?btn('Close navigation','menu'):''}${badge(role+' workspace')}<nav aria-label="Encounter navigation">${navItems.map(n=>btn(icon(n)+'<span>'+n+'</span>','page',n,n===page?'active':'').replace('type="button"','type="button" title="'+n+'" aria-label="'+n+'"'+(n===page?' aria-current="page"':''))).join('')}</nav><div class="es-recent"><h4>Recent encounters</h4>${cases.slice(-3).map(e=>btn(escape(e.name),'case',e.id)).join('')}</div><div class="es-account">${btn(role+' profile','page','Profile')}${btn('Exit demo','exit')}</div></aside>`}
+  function sidebar(){return `<aside id="es-sidebar" class="es-side ${drawer?'open':''}" aria-label="Workspace menu"><div class="es-brand">${(document.querySelector('#view-app .cb-logo')?.outerHTML || '').replace(/id="[^"]+"/g,'')}<strong>ClinicalBeat</strong></div>${drawer?btn('Close navigation','menu'):''}${badge(role+' workspace')}<nav aria-label="Encounter navigation">${navItems.map(n=>btn(icon(n)+'<span>'+n+'</span>','page',n,n===page?'active':'').replace('type="button"','type="button" title="'+n+'" aria-label="'+n+'"'+(n===page?' aria-current="page"':''))).join('')}</nav><div class="es-recent"><h4>Recent encounters</h4>${cases.slice(-3).map(e=>btn(escape(e.name),'case',e.id)).join('')}</div><div class="es-account">${btn(role+' profile','page','Profile')}${btn('Exit demo','exit')}</div></aside>`}
   matchMedia('(max-width:759px)').addEventListener('change',()=>{if(studio.open){drawer=false;render()}});
   function topbar(){return '<header class="es-top">'+tool('Toggle sidebar','menu','menu').replace('type="button"','type="button" aria-controls="es-sidebar" aria-expanded="'+(innerWidth<760?drawer:!compact)+'"')+'<span>Workspace / <b>'+escape(page)+'</b></span>'+tool('Search commands (Ctrl+K)','search','commands')+badge('Demo data')+'</header>'}
   function uploadCard(e){return card('Documents',list(e.documents)+e.attachments.map(f=>'<p>'+escape(f.name)+'<small>'+f.status+'</small></p>').join('')+btn(icon('file')+' Attach demo file','upload')+'<small>Drop a sample file here. Only its name is used.</small>')}
@@ -7805,8 +7701,8 @@ const EncounterStudio = (() => {
   function notify(s){const el=byId('studio-status');el.textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.textContent='',4500)}
   function dialog(title,body){modal.innerHTML='<h2 id="studio-dialog-title">'+title+'</h2>'+body+btn('Close','dismiss');if(!modal.open)modal.showModal();else modal.querySelector('input, button')?.focus()}
   function stopVoice(){if(recognition){recognition.onresult=null;recognition.abort();recognition=null}}
-  function open(r='Doctor',start='AI Consult'){
-    role=['Doctor','Patient','Student'].includes(r)?r:'Patient';cases=fixtures.map(buildEncounter);current=cases[0];page=start;tab=start==='Triage'?'Triage':'Consult';mode=tab;drawer=false;
+  function open(r='Doctor',start='AI Consult',index=0){
+    role=['Doctor','Patient','Student'].includes(r)?r:'Patient';cases=fixtures.map(buildEncounter);current=cases[index];page=start;tab=({'Triage':'Triage','Differential':'Differential','Assessment & Plan':'Plan'})[start]||'Consult';mode=tab;drawer=false;
     service.audit(current,'Opened demo encounter');studio.showModal();render('.es-center')
   }
   function close(){clearTimeout(toastTimer);byId('studio-status').textContent='';stopVoice();if(modal.open)modal.close();studio.close();cases=[];current=null}
@@ -7916,7 +7812,7 @@ const EncounterStudio = (() => {
   const sampleButtons=document.querySelectorAll('[data-sample]');
   function sample(index){const e=buildEncounter(fixtures[index]);byId('cb').innerHTML=chatBubble({text:e.question})+chatBubble({text:e.assessment+' '+e.education,output:e});sampleButtons.forEach((b,i)=>{b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',i===index)})}
   sampleButtons.forEach((b,i)=>b.addEventListener('click',()=>sample(i)));if(byId('cb'))sample(0);
-  return {open};
+  return {open, samples:fixtures.map(f=>({...f,source:sources[f.source]}))};
 })();
 </script>
 
@@ -8094,31 +7990,8 @@ const EncounterStudio = (() => {
     .dash-welcome-card{padding-block:22px}
   }
 </style>
-<script>
-  /* Sitemap demo helpers (illustrative data only) */
-  function smMcq(btn, correct) {
-    document.getElementById('sm-mcq-out').textContent = correct
-      ? 'Correct — CHA₂DS₂-VASc estimates stroke risk in atrial fibrillation. Debrief: see the calculators page.'
-      : 'Not quite — try again, or open the calculators page for the debrief.';
-  }
-  function smFlash() {
-    document.getElementById('sm-flash-out').textContent =
-      'Revision card: CURB-65 = Confusion, Urea, Respiratory rate, BP, age ≥65. Next review in 3 days (spaced revision).';
-  }
-  var SM_DOCTORS = [
-    {name:'Dr. Demo Rao', spec:'Cardiology', rating:'4.8', near:'2 km'},
-    {name:'Dr. Demo Iyer', spec:'General Medicine', rating:'4.7', near:'3 km'},
-    {name:'Dr. Demo Khan', spec:'Paediatrics', rating:'4.9', near:'5 km'}
-  ];
-  function smDoctors() {
-    var q = (document.getElementById('sm-doc-q').value || '').toLowerCase();
-    var list = SM_DOCTORS.filter(function(d){ return (d.name+' '+d.spec).toLowerCase().includes(q); });
-    document.getElementById('sm-doc-list').innerHTML = list.length ? list.map(function(d){
-      return '<p style="margin:8px 0;"><b>'+d.name+'</b> · '+d.spec+' · ★ '+d.rating+' · '+d.near+
-        ' <button class="bt sm o" onclick="switchAppPage(\'page-appointments\')">Book appointment</button></p>';
-    }).join('') : '<p>No demo doctors match. Try “cardio”.</p>';
-  }
-  document.addEventListener('DOMContentLoaded', function(){ if (document.getElementById('sm-doc-list')) smDoctors(); });
-</script>
+<script src="dialogue.js"></script>
+<script src="ambience.js"></script>
+<script src="demo-tools.js"></script>
 </body>
 </html>

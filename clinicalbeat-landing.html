@@ -294,11 +294,13 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:360px){.br{font-size:15px}.vit b{font-size:17px}.w{padding:0 14px}h1{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="public-menu.css">
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <input type="checkbox" id="theme" aria-label="Dark mode">
 <input type="checkbox" id="menu" class="tab-r" aria-label="Toggle navigation menu">
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i class="ln"></i></div>
+<div class="bg cb-wall" aria-hidden="true"><i></i><i></i><i></i><i class="ln"></i></div>
 
 <nav><div class="in">
   <a class="br" href="#top" aria-label="ClinicalBeat home">
@@ -309,7 +311,34 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <path d="M84 2H128Q158 4 158 30Q158 44 142 46Q158 50 158 64Q156 86 128 88H84Z" fill="url(#l2)"/>
       <path d="M26 46H62L68 38L74 50L80 28L90 76L94 40L100 52L106 44H140" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>ClinicalBeat</a>
-  <div class="lk"><a href="#platform">Platform</a><a href="#showcase">Product tour</a><a href="#evidence">Open library</a><a href="#safety">Trust centre</a><a href="/index.html?demo=patient" target="_top">For Patients</a><a href="#pricing">Plans</a><a class="lk-x" href="/index.html?auth=signin" target="_top">Log in</a><a class="lk-x lk-cta" href="#demo">Request a demo</a></div>
+  <div class="lk">
+    <details class="public-menu">
+      <summary>Platform</summary>
+      <div class="public-panel">
+        <div><h3>Explore ClinicalBeat</h3><p>Choose a workspace and try it with synthetic records.</p></div>
+        <div><strong>Product tours</strong><a href="#platform">Platform overview</a><a href="/sitemap.html" target="_top">Full sitemap</a><a href="#showcase">Interactive tour</a><a href="/index.html?demo=doctor&amp;view=institution" target="_top">Institutions</a></div>
+        <div><strong>Demo workspaces</strong><a href="/index.html?demo=patient" target="_top">Patients</a><a href="/index.html?demo=doctor" target="_top">Doctors</a><a href="/index.html?demo=student" target="_top">Students</a></div>
+      </div>
+    </details>
+    <details class="public-menu">
+      <summary>Open library</summary>
+      <div class="public-panel">
+        <div><h3>Open library</h3><p>Browse sample material without a sign-up.</p></div>
+        <div><strong>Directories</strong><a href="/index.html?demo=patient&amp;view=catalog" target="_top">Drug pages</a><a href="/index.html?demo=patient&amp;view=conditions" target="_top">Condition pages</a></div>
+        <div><strong>Tools & reading</strong><a href="/index.html?demo=patient&amp;view=scales" target="_top">Free calculators</a><a href="/index.html?demo=patient&amp;view=digest" target="_top">Evidence digest</a><a href="#evidence">How citations work</a></div>
+      </div>
+    </details>
+    <details class="public-menu">
+      <summary>Trust centre</summary>
+      <div class="public-panel">
+        <div><h3>Trust centre</h3><p>See how evidence, reviews and safety limits fit together.</p></div>
+        <div><strong>Safety</strong><a href="#safety">Safety & governance</a><a href="/index.html?demo=patient&amp;view=trust" target="_top">AI policy & review board</a></div>
+        <div><strong>ClinicalBeat</strong><a href="/index.html?demo=patient&amp;view=about" target="_top">About & contact</a><a href="/index.html?demo=patient&amp;view=legal" target="_top">Privacy & legal</a></div>
+      </div>
+    </details>
+    <a href="#pricing">Plans</a><a href="/index.html?auth=signup" target="_top">Sign up</a>
+    <a class="lk-x" href="/index.html?auth=signin" target="_top">Log in</a><a class="lk-x lk-cta" href="#demo">Request a demo</a>
+  </div>
   <label class="tgl" for="theme" title="Light / dark mode">
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -330,16 +359,22 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <div class="vis">
     <div class="g case">
-      <div class="row"><span class="k">Virtual patient · Bay 4</span><span class="badge"><i class="live"></i>Live case</span></div>
-      <h3>Presenting complaint</h3>
-      <p>Mr R. Das, 58. Central chest pain at rest for 40 minutes, sweating.</p>
-      <div class="vit"><div><small>HR</small><b>104</b></div><div><small>BP</small><b>150/92</b></div><div><small>SpO₂</small><b>96%</b></div><div><small>ECG</small><b>ST↓</b></div></div>
+      <div class="row"><span class="k">Virtual patient</span><span class="badge"><i class="live"></i>Sample case</span></div>
+      <div class="case-choices" role="group" aria-label="Choose a fictional case">
+        <button type="button" aria-pressed="true">Cardiology</button>
+        <button type="button" aria-pressed="false">Respiratory</button>
+      </div>
+      <div id="sample-story" aria-live="polite">
+        <h3>Daniel Reed, 58</h3>
+        <p>Chest pressure at rest for 30 minutes, with sweating and nausea.</p>
+        <div class="vit"><div><small>HR</small><b>104</b></div><div><small>BP</small><b>158/94</b></div><div><small>SpO₂</small><b>96%</b></div><div><small>RR</small><b>22</b></div></div>
+      </div>
       <svg class="ecg" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="eg"><stop stop-color="#1F6FEB"/><stop offset="1" stop-color="#17A673"/></linearGradient></defs><path d="M0 34h90l10-24 16 44 12-32 8 12h164"/></svg>
-      <p class="k" style="margin-top:6px">Step 3 of 6 · investigations</p>
+      <a class="case-open" target="_top" href="/index.html?demo=student&amp;view=student-tools&amp;sample=1">Start this interview →</a>
     </div>
     <div class="g evi">
-      <div class="row"><span class="k">Evidence engine</span><span class="badge">High confidence</span></div>
-      <p>Repeat high-sensitivity troponin at 1–2 h to detect a rise or fall consistent with acute myocardial injury<sup>1,2</sup>.</p>
+      <div class="row"><span class="k">Case reading</span><span class="badge">NICE</span></div>
+      <p><a id="case-source" href="https://www.nice.org.uk/guidance/cg95/chapter/recommendations" target="_blank" rel="noopener">Recent-onset chest pain · CG95 ↗</a></p>
     </div>
   </div>
 </div></header>
@@ -371,7 +406,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <ul><li>Cohort analytics</li><li>Curriculum mapping</li><li>SSO and LTI integration</li></ul>
       <div class="mini"><div class="row"><span>Faculty of Medicine · Year 4</span><span class="chip c-b">Term 2</span></div>
         <div class="row"><span>Avg readiness</span><span class="big" style="font-size:22px">71%</span></div><div class="row"><span>Need support</span><span class="big" style="font-size:22px">38</span></div></div>
-      <p style="margin-top:20px"><a class="more" href="#demo">Open the institution workspace <span>→</span></a></p></div>
+      <p style="margin-top:20px"><a class="more" href="/index.html?demo=doctor&amp;view=institution" target="_top">Open the institution workspace <span>→</span></a></p></div>
   </div>
 </div></section>
 
@@ -465,8 +500,62 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div>© 2026 SCIVYT Research Technologies Pvt. Ltd.<br>For education and decision support. Not a substitute for professional medical judgment.</div></div></footer>
 <script>
 (() => {
+  const story=document.getElementById('sample-story');
+  const caseButtons=document.querySelectorAll('.case-choices button');
+  const link=document.getElementById('case-source');
+  const samples=[
+    {title:'Daniel Reed, 58',story:'Chest pressure at rest for 30 minutes, with sweating and nausea.',vitals:['104','158/94','96%','22'],source:'Recent-onset chest pain · CG95 ↗',id:'cg95'},
+    {title:'Maya Rao, 46',story:'Three days of cough and fever. Today, walking across a room leaves her breathless.',vitals:['112','108/68','91%','26'],source:'Pneumonia · NG250 ↗',id:'ng250'}
+  ];
+  caseButtons.forEach((button,i)=>button.onclick=()=>{
+    const sample=samples[i];
+    caseButtons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+    story.querySelector('h3').textContent=sample.title;
+    story.querySelector('p').textContent=sample.story;
+    story.querySelectorAll('b').forEach((value,j)=>value.textContent=sample.vitals[j]);
+    link.textContent=sample.source;
+    link.href='https://www.nice.org.uk/guidance/'+sample.id+'/chapter/recommendations';
+    document.querySelector('.case-open').href='/index.html?demo=student&view=student-tools&sample='+(1-i);
+    if(!document.body.classList.contains('cb-still'))story.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
+  });
   const menu = document.getElementById('menu');
-  document.querySelectorAll('.lk a').forEach(a => a.addEventListener('click', () => { if (menu) menu.checked = false; }));
+  const menus = [...document.querySelectorAll('.public-menu')];
+  const desktop = matchMedia('(min-width:1001px)');
+  let delay;
+  function close(except) {
+    clearTimeout(delay);
+    menus.forEach(item=>{if(item!==except) item.open=false;});
+  }
+  menus.forEach(item=>{
+    item.addEventListener('pointerenter',event=>{
+      if(!desktop.matches || event.pointerType!=='mouse')return;
+      clearTimeout(delay);
+      delay=setTimeout(()=>{close(item);item.open=true;},90);
+    });
+    item.addEventListener('pointerleave',event=>{
+      if(desktop.matches && event.pointerType==='mouse'){
+        clearTimeout(delay);
+        delay=setTimeout(close,210);
+      }
+    });
+    item.querySelector('summary').addEventListener('click',event=>{
+      close(item);
+      if(desktop.matches && item.open && event.pointerType==='mouse')event.preventDefault();
+    });
+    item.addEventListener('focusout',event=>{
+      if(!item.contains(event.relatedTarget)) item.open=false;
+    });
+  });
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('.public-menu') || event.target.closest('a'))close();
+    if(!event.target.closest('nav') && event.target!==menu || event.target.closest('a'))menu.checked=false;
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const current=menus.find(item=>item.open);
+    if(current){close();current.querySelector('summary').focus();}
+    else menu.checked=false;
+  });
 })();
 (() => {
   const form = document.getElementById('demo-request-form');
@@ -478,5 +567,5 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     status.textContent = 'Static client preview only. Your request was not sent.';
   });
 })();
-</script></body>
+</script><script src="ambience.js"></script></body>
 </html>

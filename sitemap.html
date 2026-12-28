@@ -1,0 +1,137 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinicalBeat · Explore the demo</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#0a2140; background:linear-gradient(120deg,#f3f8ff,#fff 65%,#e7f8f0); font:15px/1.55 Inter,system-ui,sans-serif }
+    header { border-bottom:1px solid #d8e8f5; background:white }
+    main, header div { width:min(1140px,92%); margin:auto }
+    header div { display:flex; align-items:center; justify-content:space-between; padding:18px 0 }
+    a { color:#1559c9; font-weight:600; text-decoration:none }
+    header a:first-child { font-size:21px; color:#0a2140; font-weight:800; letter-spacing:-.04em }
+    header a:first-child::before { content:""; display:inline-block; width:28px; height:17px; margin-right:9px; border-radius:7px; background:linear-gradient(115deg,#1f6feb,#0e8a5e) }
+    h1 { font-size:clamp(30px,4vw,44px); letter-spacing:-.045em; margin:40px 0 6px; line-height:1.2 }
+    p { max-width:760px; color:#52667f; margin:0 0 22px }
+    input { width:min(100%,540px); padding:13px 16px; border:1px solid #b8d5ea; background:white; border-radius:10px; font:inherit; color:inherit }
+    #map { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:18px; padding:28px 0 52px; align-items:start }
+    section { background:white; border:1px solid #d8e8f5; padding:20px; border-radius:18px; box-shadow:0 5px 20px #15365408 }
+    h2 { margin:0 0 12px; font-size:21px; letter-spacing:-.03em }
+    h2 span { display:inline-block; margin-right:12px; color:#0e8a5e; font-size:14px; letter-spacing:.04em }
+    section a { display:block; border-top:1px solid #eaf3ff; padding:12px 3px; font-size:15px }
+    section a::before { content:"↗"; float:right; color:#0e8a5e; margin-left:8px }
+    section small { display:block; font-size:13px; font-weight:400; color:#52667f; margin-top:3px }
+    a:hover,a:focus-visible { text-decoration:underline; text-underline-offset:4px }
+    [hidden] { display:none!important }
+  </style>
+</head>
+<body>
+<header><div><a href="clinicalbeat-landing.html">ClinicalBeat</a><a href="index.html?auth=signin">Choose a profile →</a></div></header>
+<main>
+  <h1>Explore the demo</h1>
+  <p>Open a feature in a fresh demo tab. Each workspace uses fictional records. AI replies, reports, verification, invitations and bookings are simulated. No payments or messages are sent.</p>
+  <input id="filter" type="search" placeholder="Find a feature or workflow" aria-label="Filter the sitemap">
+  <div id="map"></div>
+  <p id="empty" hidden>No matching features. Try a shorter search.</p>
+</main>
+<script>
+const sections = [
+ ['Public site & sign-up','patient',[
+   ['@clinicalbeat-landing.html','Home','Role gateway and platform overview'],
+   ['tours','Product tours','Patient, student, doctor and institution previews'],
+   ['@clinicalbeat-landing.html#evidence','Open knowledge library','Drug pages, conditions, free calculators and evidence digest in the Open library menu'],
+   ['@clinicalbeat-landing.html#pricing','Pricing','Compare the illustrative plans'],
+   ['trust','Trust centre','How AI works, evidence policy, review board, safety and limits'],
+   ['about','About & contact','Organization and contact information'],
+   ['legal','Legal','Proposed policies and terms'],
+   ['@index.html?auth=signup','Sign-up gateway','Choose a role and language, simulate verification and give consent']
+ ]],
+ ['Student','student',[
+   ['home','Learn home','Topics, bookmarks and learning shortcuts'],
+   ['student-tools','Virtual patients & case library','Browse by disease or topic, interview in seven languages and review your score'],
+   ['tutor','AI tutor','Case chat, citations, recent studies and explanations by level'],
+   ['revision','Practice','MCQs, notes and spaced revision dates'],
+   ['mock','Mock exam','Two practice questions with a debrief'],
+   ['readiness','Readiness','Exam recall, clinical interviews and skill map'],
+   ['radar','Research corner','Selected developments and example research gaps'],
+   ['groups','Community','Study groups and discussion'],
+   ['portfolio','Logbook & portfolio','Completed cases and export']
+ ]],
+ ['Doctor','doctor',[
+   ['doctor-tools','Command centre','Open encounters and start a new case'],
+   ['cases','Case list & new case','Overview, timeline, report attachments, notes, citations and export'],
+   ['rounds','Case workspace','Symptoms, differentials, treatment options, evidence rail and inline calculator'],
+   ['reports','Report upload & analysis','Choose a test file or use the fixed report example'],
+   ['handoff','Patient link','Preview a Care Link invitation and sharing'],
+   ['scales','Scales & calculators','Specialty, formula and interpretation'],
+   ['catalog','Drug directory','Browse examples by class or brand'],
+   ['interactions','Interaction checker','Preview fictional combinations'],
+   ['radar','Research radar','Explore topic alerts and research questions'],
+   ['templates','My practice','Clinical templates and SOAP progress notes'],
+   ['community','Peer discussion','Practice posting a topic'],
+   ['cme','CME log','Record and export sample activities']
+ ]],
+ ['Patient','patient',[
+   ['home','Home','Health snapshot and shortcuts'],
+   ['consult','AI health assistant','Ask a scripted question and inspect citations'],
+   ['triage','Triage results','Sample red flags and escalation guidance'],
+   ['patient-tools','Find a doctor','Search nearby examples, filter, read reviews and preview a visit'],
+   ['appointments','Appointments','Book and cancel a practice visit'],
+   ['catalog','Medicines A–Z','Fictional drug pages and comparisons'],
+   ['interactions','Interaction checker','Sample medicine safety review'],
+   ['medicines','My medicine list','Edit entries and try reminders'],
+   ['reports','My health','Report explainer and consultation handoff'],
+   ['diary','Symptom diary','Add and remove practice entries'],
+   ['care-link','Care Link','Contacts, selected records and revocable demo invitations'],
+   ['conditions','Health library','Condition pages with sources'],
+   ['emergency','Emergency help','What to do outside the demo']
+ ]],
+ ['Shared knowledge','student',[
+   ['search','Global search & Ask AI','Search the workspace and open consultation'],
+   ['catalog','Drug directory','Class browser and drug pages'],
+   ['compare','Brand finder','Compare fictional drugs side by side'],
+   ['interactions','Interaction checker','Multi-drug selection, severity, mechanism, food and herb alerts'],
+   ['scales','Scales & calculators','Choose a specialty, review the formula or use clinical mode'],
+   ['evidence','Evidence hub','Search studies by topic and bookmark sources'],
+   ['digest','Evidence digest','Save a reading list and preview alerts'],
+   ['radar','Research radar','Example discussion questions beside sources'],
+   ['access','Language & accessibility','Seven dialogue languages, Arabic right-to-left and low bandwidth']
+ ]],
+ ['Account, trust & admin','patient',[
+   ['profile','Profile & role','Inspect the selected demo identity'],
+   ['pricing','Plan & billing','Read-only subscription preview'],
+   ['preferences','Notifications & data','Preferences, local JSON export and reset'],
+   ['preferences','Privacy & consent','Toggle sample sharing consent'],
+   ['trust','AI transparency','Citations, confidence, limits and error reporting'],
+   ['queues','Admin console','Content manager, review queue, verification queue and analytics'],
+   ['institution','Institution console','Cohorts, faculty view, assignments and readiness reports']
+ ]]
+];
+const map=document.getElementById('map');
+sections.forEach(([heading,role,rows],index)=>{
+  const section=document.createElement('section');
+  section.innerHTML=`<h2><span>0${index+1}</span>${heading}</h2>`;
+  for (const [key,label,detail] of rows) {
+    const link=document.createElement('a');
+    link.href=key.startsWith('@')?key.slice(1):'index.html?demo='+role+'&view='+key;
+    link.target='_blank';
+    link.rel='noopener';
+    link.innerHTML=label+'<small>'+detail+'</small>';
+    section.append(link);
+  }
+  map.append(section);
+});
+document.getElementById('filter').oninput=event=>{
+  const query=event.target.value.trim().toLowerCase();
+  for (const section of map.children){
+    const title=section.querySelector('h2').textContent;
+    for(const link of section.querySelectorAll('a'))link.hidden=!(title+' '+link.textContent).toLowerCase().includes(query);
+    section.hidden=!section.querySelector('a:not([hidden])');
+  }
+  document.getElementById('empty').hidden=!!map.querySelector('section:not([hidden])');
+};
+</script>
+</body>
+</html>

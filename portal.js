@@ -1,4 +1,4 @@
-/* Persistent portal UI. Sensitive records stay on the server, never shared localStorage keys. */
+/* Demo portal. The mock API keeps practice records in the current tab. */
 (() => {
   'use strict';
   const kinds = {cb_health_diary:'diary', cb_medicine_list:'medicine', cb_doctor_cases:'case',
@@ -96,7 +96,7 @@
       if(staff) sets.push('trust');
       await Promise.all(sets.map(refresh));
       if(seq!==refreshSequence) return;
-      setStorageStatus(status.mode==='demo'?'Demo data is not saved':status.mode==='supabase'?'Saved to Supabase':'Local server storage is not cloud synchronized');
+      setStorageStatus(status.mode==='demo'?'Temporary demo records · Use fictional information only':status.mode==='supabase'?'Saved to Supabase':'Local server storage is not cloud synchronized');
       configureAdmin();renderAll();
     } catch(error) {
       ready=false; setStorageStatus('Portal storage unavailable. '+error.message,true);
@@ -113,7 +113,7 @@
       const nav=$('#nav-btn-profile')?.parentElement;
       if(nav) nav.insertAdjacentHTML('beforeend',button('Trust & Administration',()=>switchAppPage('page-admin'),'nav-btn'));
     }
-    if(currentUser && !$('#portal-research-nav')) {
+    if(currentUser && !$('#nav-btn-evidence') && !$('#portal-research-nav')) {
       if(!ROLE_PERMISSIONS[currentUser.role].includes('page-evidence'))ROLE_PERMISSIONS[currentUser.role].push('page-evidence');
       const nav=$('#nav-btn-profile')?.parentElement;
       if(nav){const wrapper=document.createElement('div');wrapper.id='portal-research-nav';wrapper.innerHTML=button('Research & bookmarks',()=>switchAppPage('page-evidence'),'nav-btn');nav.append(wrapper);}
@@ -140,6 +140,7 @@
     if(!plan) return;
     let banner=$('#consult-plan-status');
     if(!banner) { $('#consult-chat-stream').insertAdjacentHTML('beforebegin','<p id="consult-plan-status" role="status" style="padding:8px 16px"></p>'); banner=$('#consult-plan-status'); }
+    if (plan.plan==='demo') { banner.textContent='Scripted case chat ? Use fictional data only'; return; }
     banner.textContent=plan.unlimited?'Unlimited consultations':plan.remaining===0?'Upgrade required to start another consultation':`${plan.remaining ?? 2} of 2 free consultations remaining`;
     if(!plan.unlimited && plan.remaining===0 && /^https:\/\//i.test(plan.upgrade_url || '')) {
       const link=document.createElement('a');link.href=plan.upgrade_url;link.textContent=' Upgrade plan';link.rel='noopener noreferrer';banner.append(link);
@@ -147,7 +148,7 @@
   };
   window.saveHealthDiaryEntry=async event => {
     event.preventDefault();
-    try {await save('diary',{date:$('#diary-date').value,severity:$('#diary-severity').value,symptoms:$('#diary-symptoms').value.trim(),notes:$('#diary-notes').value.trim()});event.target.reset();renderHealthDiary();toast('Diary entry saved to your account.');} catch(e){toast(e.message);}
+    try {await save('diary',{date:$('#diary-date').value,severity:$('#diary-severity').value,symptoms:$('#diary-symptoms').value.trim(),notes:$('#diary-notes').value.trim()});event.target.reset();renderHealthDiary();toast('Saved in this tab until you reload.');} catch(e){toast(e.message);}
   };
   window.deleteLocalEntry=async (key,id)=>{try {await remove(id);} catch(e){toast(e.message);}};
   window.saveMedicineEntry=async event => {
@@ -170,7 +171,7 @@
       const m=row.payload;
       return `<article class="portal-card"><h4>${esc(m.name)}</h4><p>${esc(m.dose)} · ${esc(m.frequency)} · ${esc(m.purpose)}</p><div class="portal-actions">`+
         button('Edit',async()=>{const dose=prompt('Dose (as prescribed)',m.dose || '');if(dose===null)return;const frequency=prompt('Frequency (as prescribed)',m.frequency || '');if(frequency===null)return;await save('medicine',{...m,dose,frequency},row.id);renderMedicineList();})+
-        button('Safety information',()=>showDrug(m.name))+button('Reminder',()=>editReminder(row))+
+        button('Safety preview',()=>switchAppPage('page-interactions'))+button('Reminder',()=>editReminder(row))+
         button('Remove',()=>remove(row.id))+'</div></article>';
     }).join('') || '<p>No medicines saved.</p>';
     el.insertAdjacentHTML('beforeend',button('Check saved medicine combinations',async()=>{const data=await api(endpoint('medicine-safety'));modal('Medicine checks',data.items.map(x=>'<article class="portal-card"><b>'+esc(x.drug_a+' + '+x.drug_b)+'</b><p>'+esc(x.error || x.details || x.mechanism)+'</p></article>').join('') || '<p>Add at least two medicines.</p>');}));
@@ -205,7 +206,7 @@
     $('#case-detail').innerHTML='<h3>'+esc(c.title)+'</h3><p>Clinical workspace for authorized practitioners. AI suggestions require clinician review.</p>'+['patient_label','symptoms','summary','differential','notes'].map(key=>`<label class="portal-field">${esc(key.replace('_',' '))}<textarea id="case-${key}" class="form-input" rows="3">${esc(c[key])}</textarea></label>`).join('')+
       '<div class="portal-actions">'+button('Save notes',()=>saveCase(id))+button('Link patient',()=>shareRecords([id],'patient'))+button('Clinical handoff',()=>shareRecords([id],'handoff'))+
       button(row.state==='closed'?'Reopen case':'Close case',()=>review(id,row.state==='closed'?'open':'closed'))+button('Evidence rail',()=>caseEvidence(id))+
-      button('Attach clinical document',()=>attachCaseReport(id))+'</div><h4>Patient timeline & review history</h4><div id="case-history"></div><h4>Clinical attachments</h4><div id="case-attachments"></div>';
+      button('Attach sample document',()=>attachCaseReport(id))+button('Export case',()=>download('sample-case.json',record(id).payload))+button('Clinical tools',()=>switchAppPage('page-rounds'))+'</div><h4>Patient timeline & review history</h4><div id="case-history"></div><h4>Clinical attachments</h4><div id="case-attachments"></div>';
     const history=await api(endpoint('item/'+id+'/history'));
     message('case-history','');$('#case-history').innerHTML=(c.timeline || []).map(note=>'<article class="portal-card"><b>'+esc(new Date(note.at*1000).toLocaleString())+'</b><p>'+esc(note.text)+'</p></article>').join('')+history.items.map(h=>'<p>'+esc(new Date(h.created_at*1000).toLocaleString())+' · '+esc(h.action)+'</p>').join('')+'<h4>Attached evidence</h4>'+evidenceCards(c.evidence || []);
     $('#case-attachments').innerHTML=(cache.report || []).filter(r=>r.payload.case_id===id).map(r=>button(r.payload.title,()=>modal(r.payload.title,'<pre>'+esc(JSON.stringify(r.payload.analysis,null,2))+'</pre>'))).join('') || '<p>No attachments.</p>';
@@ -219,7 +220,7 @@
   async function caseEvidence(id) {
     const row=record(id);const q=prompt('Evidence search topic',row.payload.differential || '');if(!q)return;
     const data=await api('/api/evidence?q='+encodeURIComponent(q));
-    modal('Case evidence',data.items.map(item=>'<article class="portal-card"><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(item.url))+'">'+esc(item.title)+'</a>'+button('Attach citation',async()=>{const c=record(id);await save('case',{...c.payload,evidence:[...(c.payload.evidence || []),item]},id);toast('Citation attached.');})+'</article>').join(''));
+    modal('Case evidence',data.items.map(item=>'<article class="portal-card"><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(item.url))+'">'+esc(item.title)+'</a>'+button('Attach citation',async()=>{const c=record(id);await save('case',{...c.payload,evidence:[...(c.payload.evidence || []),item]},id);await openCase(id);closeLegalModal();toast('Citation attached.');})+'</article>').join(''));
   }
   async function attachCaseReport(id) {
     const picker=document.createElement('input');picker.type='file';picker.accept='.pdf,.docx,.txt,.png,.jpg,.jpeg,.webp';
@@ -236,13 +237,13 @@
     const email=$('#care-email').value.trim();
     try{await save('care_contact',{name:$('#care-name').value.trim(),relationship:$('#care-relationship').value.trim(),email});}catch(e){toast(e.message);return;}
     const choices=[...(cache.diary || []),...(cache.medicine || []),...(cache.report || [])];
-    modal('Choose records to share','<p>Only checked records will be visible to '+esc(email)+'.</p>'+choices.map(r=>'<label class="portal-field"><input type="checkbox" data-share-record="'+r.id+'"> '+esc(r.payload.title || r.payload.name || r.payload.symptoms)+'</label>').join('')+button('Create invitation',async()=>{const ids=$$('[data-share-record]:checked').map(el=>el.dataset.shareRecord);const result=await api(endpoint('invitations'),'POST',{email,record_ids:ids,purpose:'family'});modal('Invitation code','<p>No email was sent. Share this code privately.</p><textarea readonly class="form-input">'+esc(result.token)+'</textarea>');renderCareLink();}));
+    modal('Choose records to share','<p>Preview the selected records for '+esc(email)+'.</p>'+choices.map(r=>'<label class="portal-field"><input type="checkbox" data-share-record="'+r.id+'"> '+esc(r.payload.title || r.payload.name || r.payload.symptoms)+'</label>').join('')+button('Create invitation',async()=>{const ids=$$('[data-share-record]:checked').map(el=>el.dataset.shareRecord);const result=await api(endpoint('invitations'),'POST',{email,record_ids:ids,purpose:'family'});modal('Invitation code','<p>Use this test code in this tab only. No email or data was sent.</p><textarea readonly class="form-input">'+esc(result.token)+'</textarea>');renderCareLink();}));
   };
   window.renderCareLink=async()=>{
     const el=$('#care-link-list');if(!el)return;
     if(!ready){el.innerHTML='<p>Sign in and connect portal storage to manage invitations.</p>';return;}
     try{const data=await api(endpoint('invitations'));el.innerHTML='<h4>Care contacts</h4>'+(cache.care_contact || []).map(r=>'<article class="portal-card"><b>'+esc(r.payload.name)+'</b><p>'+esc(r.payload.email)+' · '+esc(r.payload.relationship)+'</p>'+button('Remove contact',()=>remove(r.id))+'</article>').join('')+'<h4>Invitations</h4>'+data.items.map(r=>'<article class="portal-card"><b>'+esc(r.recipient_email)+'</b><p>'+esc(r.purpose)+' · '+(r.revoked?'Revoked':r.accepted_by?'Accepted':'Pending')+'</p>'+(!r.revoked?button('Revoke access',async()=>{await api(endpoint('invitations/'+r.id),'DELETE');renderCareLink();}):'')+'</article>').join('');
-      el.insertAdjacentHTML('beforeend',button('Accept an invitation',async()=>{const token=prompt('Invitation code');if(!token)return;await api(endpoint('invitations/accept'),'POST',{token});await hydrate();toast('Invitation accepted.');})+'<h4>Shared with you</h4>'+Object.values(cache).flat().filter(r=>r.owner_id!==currentUser?.id && ['diary','medicine','report','case'].includes(r.kind)).map(r=>button(r.payload.title || r.payload.name || r.payload.symptoms || 'Shared record',()=>modal('Shared '+r.kind,'<pre>'+esc(JSON.stringify(r.payload,null,2))+'</pre>'))).join(''));
+      el.insertAdjacentHTML('beforeend',button('Accept an invitation',async()=>{const token=prompt('Invitation code');if(!token)return;await api(endpoint('invitations/accept'),'POST',{token});await hydrate();toast('Simulated invitation accepted.');})+'<h4>Shared with you</h4>'+Object.values(cache).flat().filter(r=>r.owner_id!==currentUser?.id && ['diary','medicine','report','case'].includes(r.kind)).map(r=>button(r.payload.title || r.payload.name || r.payload.symptoms || 'Shared record',()=>modal('Shared '+r.kind,'<pre>'+esc(JSON.stringify(r.payload,null,2))+'</pre>'))).join(''));
     }catch(e){message('care-link-list',e.message);}
   };
 

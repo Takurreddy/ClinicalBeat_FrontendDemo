@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" fill="none">
+  <defs>
+    <linearGradient id="line"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#fff"/><stop offset="1" stop-color="#6ED7A9"/></linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".22"/></pattern>
+    <linearGradient id="fade"><stop/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <mask id="edge"><path fill="url(#fade)" d="M0 0h560v260H0z"/></mask>
+  </defs>
+  <g mask="url(#edge)">
+    <path fill="url(#dots)" d="M0 0h560v260H0z"/>
+    <g stroke="#6ED7A9" stroke-opacity=".35">
+      <circle cx="393" cy="133" r="75"/><circle cx="393" cy="133" r="103"/><circle cx="393" cy="133" r="141"/>
+      <circle cx="393" cy="133" r="187"/><circle cx="393" cy="133" r="242"/>
+    </g>
+  </g>
+  <path d="M0 153H165Q174 153 181 147T196 147L207 153H259L270 163L285 96L302 203L317 141L327 153H357Q366 152 372 145T389 145L401 153H438L452 164L468 78L487 210L501 134L514 153H560" stroke="url(#line)" stroke-linejoin="round" stroke-width="2.2" opacity=".76"/>
+  <circle cx="317" cy="141" r="12" fill="#6ED7A9" opacity=".35"/><circle cx="317" cy="141" r="4.5" fill="#fff"/>
+</svg>
